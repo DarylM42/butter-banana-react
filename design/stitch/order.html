@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-container-low":"#f7f3ed","on-secondary-fixed":"#2b1700","tertiary-fixed":"#ffdfa0","on-tertiary":"#ffffff","tertiary":"#493400","surface":"#fdf9f3","on-surface-variant":"#53433c","on-primary-fixed-variant":"#713716","error-container":"#ffdad6","on-background":"#1c1c18","secondary-fixed-dim":"#ffb866","secondary":"#875200","on-tertiary-fixed":"#261a00","on-primary-fixed":"#341100","surface-variant":"#e6e2dc","on-tertiary-container":"#e1bb6b","tertiary-fixed-dim":"#e8c170","on-tertiary-fixed-variant":"#5c4300","surface-container":"#f1ede7","outline":"#86736b","secondary-fixed":"#ffddba","on-secondary-container":"#724400","surface-container-highest":"#e6e2dc","background":"#fdf9f3","surface-bright":"#fdf9f3","inverse-on-surface":"#f4f0ea","on-secondary":"#ffffff","primary-container":"#7a3e1d","on-error-container":"#93000a","on-secondary-fixed-variant":"#673d00","outline-variant":"#d8c2b8","surface-dim":"#dddad4","error":"#ba1a1a","inverse-primary":"#ffb692","on-primary-container":"#ffad84","primary-fixed":"#ffdbcb","surface-tint":"#8e4d2b","on-primary":"#ffffff","primary":"#5d2808","on-surface":"#1c1c18","inverse-surface":"#31302d","surface-container-lowest":"#ffffff","tertiary-container":"#654a00","on-error":"#ffffff","secondary-container":"#fdb257","primary-fixed-dim":"#ffb692","surface-container-high":"#ebe8e2"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","gutter":"1.5rem","space-sm":"0.5rem","space-xl":"2.5rem","space-md":"1rem","space-lg":"1.5rem","margin":"2rem"},"fontFamily":{"label-lg":["Plus Jakarta Sans"],"headline-md":["Newsreader"],"label-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-sm":["Newsreader"],"headline-lg":["Newsreader"],"body-md":["Plus Jakarta Sans"],"headline-xl":["Newsreader"],"label-md":["Plus Jakarta Sans"],"headline-xl-mobile":["Newsreader"],"headline-lg-mobile":["Newsreader"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-md":["26px",{"lineHeight":"34px","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"500"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"500"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"headline-xl":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.06em","fontWeight":"600"}],"headline-xl-mobile":["34px",{"lineHeight":"42px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"0em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_10px_30px_-4px_rgba(122,62,29,0.06)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex flex-col text-left group" data-path="home" href="#"><span class="font-headline-md text-headline-md text-primary tracking-tight leading-none group-hover:text-primary-container transition-colors">Butter &amp; Banana</span><span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase mt-0.5">Baked Delights • Est. 2021</span></a><div class="hidden xl:flex items-center gap-space-xs bg-surface-container-low px-3 py-1.5 rounded-full"><span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Fresh out of the oven</span></div></div><nav class="hidden md:flex items-center gap-space-sm p-1 rounded-full bg-surface-container-low/60" data-active-classes="bg-surface-container text-primary font-semibold"><a class="px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="home" href="#">Home</a><a aria-current="page" class="px-4 py-2 rounded-full transition-all bg-surface-container text-primary font-semibold" data-path="order" href="#">Order</a><a class="px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="contact" href="#">Contact</a><a class="px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="sign-in" href="#">Sign In</a></nav><div class="flex items-center gap-space-md"><button aria-label="Shopping bag" class="relative p-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" type="button"><span class="material-symbols-outlined text-[24px]">local_mall</span><span class="absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] font-bold">2</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]"><div class="flex flex-col w-full">
+<!-- Top Banner / Hearth Status Strip -->
+<div class="w-full bg-surface-container-low py-4 px-6 lg:px-12">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-secondary-fixed text-secondary">
+<span class="material-symbols-outlined text-[18px]">skillet</span>
+</span>
+<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">Hearth Tracker</span>
+<span class="text-outline-variant font-light">•</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Batch No. 84</span>
+<span class="text-outline-variant font-light">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oven loaded at 11:45 AM • Fresh loaves ready at <span class="font-semibold text-secondary">1:15 PM</span></span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">14 Loaves Left for Hearth Pick-up Today</span>
+</div>
+</div>
+</div>
+<!-- Editorial Page Title Strip -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-8 pb-4">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6">
+<div class="max-w-2xl">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block mb-2">Parchment &amp; Twine Order Room</span>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight font-normal">Custom Hearth Loaf &amp; Bakes Builder</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">
+          Each loaf is whipped with slow-roasted Cavendish bananas, browned French churn butter, and hand-swirled into unbleached parchment. Customize your bake below for today's hearth pull or morning delivery.
+        </p>
+</div>
+<!-- Quick Trust Indicators -->
+<div class="flex items-center gap-6 text-on-surface-variant shrink-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">timer</span>
+<div class="text-left">
+<p class="font-label-sm text-label-sm font-semibold text-on-surface uppercase">Slow Rise</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">14-hr chilled butter rest</p>
+</div>
+</div>
+<div class="w-px h-8 bg-outline-variant/50 hidden sm:block"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">nest_eco_leaf</span>
+<div class="text-left">
+<p class="font-label-sm text-label-sm font-semibold text-on-surface uppercase">Pure Natural</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">No emulsifiers or oils</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Split Canvas: 60% Builder / 40% Sticky Order Ledger -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 pb-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: Customizer Form (7 Cols ~ 58-60%) -->
+<div class="lg:col-span-7 space-y-10">
+<!-- SECTION 1: Made-to-Order Loaf Canvas -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm">
+<div class="flex items-center justify-between gap-4 mb-6">
+<div class="flex items-center gap-3">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary-fixed text-primary font-label-lg font-bold">1</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary font-normal">Choose Your Heirloom Loaf Base</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Standard full pound loaf • yield 8–10 hearty slices</p>
+</div>
+</div>
+<span class="font-label-md text-label-md px-3 py-1 rounded-full bg-surface-container-low text-secondary font-semibold">Step 1 of 4</span>
+</div>
+<!-- Base Options (Radio Grid) -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6" id="loaf-base-group">
+<!-- Base Option A -->
+<label class="relative flex flex-col p-4 rounded-xl cursor-pointer transition-all bg-surface-container-low text-primary" data-base-name="Brown Butter Classic" data-base-price="14.00">
+<input checked="" class="sr-only" name="loaf_base" type="radio" value="classic"/>
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-[22px] text-secondary">bakery_dining</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">$14.00</span>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Brown Butter Classic</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">Toasted hazelnut aromas, Madagascar bourbon vanilla bean.</span>
+<span class="mt-3 inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">star</span> Bakery Signature
+              </span>
+</label>
+<!-- Base Option B -->
+<label class="relative flex flex-col p-4 rounded-xl cursor-pointer transition-all bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low" data-base-name="Double Dutch Dark Cocoa" data-base-price="16.00">
+<input class="sr-only" name="loaf_base" type="radio" value="cocoa"/>
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-[22px] text-secondary">cookie</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">$16.00</span>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Double Dutch Cocoa</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">Rich 22% fat Dutch cacao with molten dark bittersweet pockets.</span>
+<span class="mt-3 inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+                +$2.00 Upgrade
+              </span>
+</label>
+<!-- Base Option C -->
+<label class="relative flex flex-col p-4 rounded-xl cursor-pointer transition-all bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low" data-base-name="Almond Oat Flour (GF)" data-base-price="16.50">
+<input class="sr-only" name="loaf_base" type="radio" value="gf"/>
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-[22px] text-secondary">spa</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">$16.50</span>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Almond &amp; Oat (GF)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">Finely milled California almonds and certified organic gluten-free oats.</span>
+<span class="mt-3 inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+                Gluten-Friendly
+              </span>
+</label>
+</div>
+<!-- Sweetness Profile Toggle -->
+<div class="p-4 rounded-xl bg-surface-container-low mb-6">
+<div class="flex items-center justify-between mb-3">
+<div>
+<span class="font-label-md text-label-md font-bold text-on-surface">Oven Sweetness Calibration</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Adjust molasses and raw demerara cane sugar balance</p>
+</div>
+<span class="material-symbols-outlined text-secondary">tune</span>
+</div>
+<div class="grid grid-cols-2 gap-2 bg-surface-container p-1 rounded-lg">
+<button class="py-2 px-3 rounded-md font-label-md text-label-md font-semibold text-center transition-all bg-surface-container-lowest text-primary shadow-sm" id="btn-sweet-standard" type="button">
+                Baker's Standard
+                <span class="block text-[11px] font-normal text-on-surface-variant">Caramelized golden profile</span>
+</button>
+<button class="py-2 px-3 rounded-md font-label-md text-label-md font-normal text-center transition-all text-on-surface-variant hover:text-on-surface" id="btn-sweet-mellow" type="button">
+                Mellow Raw Honey (-25%)
+                <span class="block text-[11px] font-normal text-on-surface-variant">Fruit-forward &amp; lower sugar</span>
+</button>
+</div>
+</div>
+<!-- Hearth Fold-ins (Multi-select) -->
+<div class="mb-6">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider">Fold-in Inclusions (Select all you desire)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Stone ground &amp; gently swirled</span>
+</div>
+<div class="space-y-2.5">
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-secondary accent-primary foldin-check" data-name="California Toasted Walnuts" data-price="2.00" type="checkbox"/>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface">Toasted California Chandler Walnuts</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pan-roasted with sea salt before folding into the batter.</p>
+</div>
+</div>
+<span class="font-label-md text-label-md font-semibold text-primary">+$2.00</span>
+</label>
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-secondary accent-primary foldin-check" data-name="Guittard 70% Dark Chocolate Chunks" data-price="2.50" type="checkbox"/>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface">Guittard 70% Dark Chocolate Chunks</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Single-origin couverture bittersweet wafers that melt into warm pools.</p>
+</div>
+</div>
+<span class="font-label-md text-label-md font-semibold text-primary">+$2.50</span>
+</label>
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 rounded text-primary focus:ring-secondary accent-primary foldin-check" data-name="Salted Brown Sugar Toffee Crumbles" data-price="2.25" type="checkbox"/>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface">House Salted Toffee Crumbles</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Slow-cooked dairy butter toffee crushed into crunchy buttery specks.</p>
+</div>
+</div>
+<span class="font-label-md text-label-md font-semibold text-primary">+$2.25</span>
+</label>
+</div>
+</div>
+<!-- Loaf Crust Finish -->
+<div>
+<span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider block mb-3">Crust Crown Finish</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<label class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low cursor-pointer">
+<input checked="" class="accent-primary" name="crust_finish" type="radio" value="streusel"/>
+<div>
+<span class="font-label-md text-label-md font-semibold text-on-surface block">Cinnamon Oat Streusel</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Crunchy spiced brown sugar canopy (Complimentary)</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low cursor-pointer">
+<input class="accent-primary" name="crust_finish" type="radio" value="caramelized"/>
+<div>
+<span class="font-label-md text-label-md font-semibold text-on-surface block">Caramelized Split Banana</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cane sugar bruleed banana half baked on top</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Fresh Small Bakes & Cookie Boxes -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm">
+<div class="flex items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-3">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary-fixed text-primary font-label-lg font-bold">2</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary font-normal">Add Artisanal Cookie Boxes</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Golden crispy edges with chewy, gooey chocolate centers</p>
+</div>
+</div>
+<span class="font-label-md text-label-md px-3 py-1 rounded-full bg-surface-container-low text-secondary font-semibold">From the Pantry</span>
+</div>
+<!-- Product Card with visual preview -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+<!-- Box 1 -->
+<div class="flex flex-col justify-between p-4 rounded-xl bg-surface-container-low">
+<div>
+<img class="w-full h-32 object-cover rounded-lg mb-3" data-alt="A small stack of freshly baked browned butter chocolate chip cookies wrapped with brown twine on bakery parchment paper with warm kitchen ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGIEVykpZjyTTUxDttNGCtDmFzMLtD_LBtKm2lNtJrlMSz_t4fvZD5HAyre4kPlUW_gEUChziWwRsd3qB0yUHNlj1UMap8jMkRkEamks6SZ9L4yP0U_yz-clk0V7X_Z3-9z4W_6i-jLTa8Lt7XdopqUIV5JTfBBbsuZxjbElvDXvNnr8EshGiqqk_G-NqGotFTmqB6Q5k8AVgxsbfujg_M6CjXTI4pTVtYpfNzoAo"/>
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Single Cookie</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">$4.50</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Wrapped in unbleached wax pocket.</p>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-surface-container-highest hover:bg-secondary-fixed text-on-surface font-label-md text-label-md transition-colors add-cookie-btn" data-cookie-name="Single Chocolate Chunk" data-cookie-price="4.50" type="button">
+                + Add Single
+              </button>
+</div>
+<!-- Box 2 (Featured) -->
+<div class="flex flex-col justify-between p-4 rounded-xl bg-surface-container">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Most Popular</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">loyalty</span>
+</div>
+<img class="w-full h-32 object-cover rounded-lg mb-3" data-alt="Kraft cardboard bakery box tied with cotton ribbon revealing six oversized golden brown cookies with flaky sea salt sprinkles on top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd1-DuNfD-AKP-I_QmSC9_mcUgiFpy7rIJA53qBrmWASpSk6OredKO0xGNmBQ7IZBgJGzWwIe1CP6prG9LOyZ3w5WrexBw-zc-AgNZI9USeq-bZMckFEu0Bj_7QL7ceOYiQmMSXzZEkWRvgKqiwQ4E79GkUzMdYObii7GUV-PuDgWZiT6mjrzqfrHTeFEd8KWUtCxT7lxxXP6nDsnYAM8rO2RzoD-2eRCtKQLliF0"/>
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Box of 6 Assorted</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">$24.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Brown Butter, Pecan Toffee, &amp; Spiced Sugar.</p>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md transition-all add-cookie-btn" data-cookie-name="Bakers Half-Dozen Box" data-cookie-price="24.00" type="button">
+                + Add 6-Box
+              </button>
+</div>
+<!-- Box 3 -->
+<div class="flex flex-col justify-between p-4 rounded-xl bg-surface-container-low">
+<div>
+<img class="w-full h-32 object-cover rounded-lg mb-3" data-alt="Twelve warm bakery cookies organized neatly in a double layer artisanal craft box surrounded by scattered raw sugar and cinnamon sticks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWI-xa8y-BGVrEMaXjRo7JenhzCeUpW18G2qFiTnEZ9pwxBFYZtaQeWDX6s1K0FN-5rFEVXEC8NDCtEYm7x4ys-zJ3shk8WO-3SrDSyB9iNtDeZBDL63OoHbppDCZHSFG3OlS_mnfc-3s9K3MOLuCGdMygAwqw9TANe98giW-J_BAGBVFRTScdSRzfxnxmO6gOIxy68n9BR3AF2XbPBApUWB7QYHE1uvBTAvB9C_4"/>
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Gathering Box (12)</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">$44.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Baker's choice dozen for gatherings &amp; brunch.</p>
+</div>
+<button class="mt-4 w-full py-2 rounded-lg bg-surface-container-highest hover:bg-secondary-fixed text-on-surface font-label-md text-label-md transition-colors add-cookie-btn" data-cookie-name="Gathering Dozen Box" data-cookie-price="44.00" type="button">
+                + Add Dozen
+              </button>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Companion Spreads & Glazes -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm">
+<div class="flex items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-3">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary-fixed text-primary font-label-lg font-bold">3</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary font-normal">Companion Butters &amp; Spreads</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Warmed in small ceramic ramekins or chilled mason jars</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+<!-- Spread 1 -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3.5">
+<img class="w-14 h-14 rounded-lg object-cover" data-alt="Small glass jar filled with golden whipped honey butter garnished with flaky Maldon sea salt crystals, placed on rustic wooden cutting board" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOtjORX3ZtcVCupogUTUrFp_xrqP9KQwHLun9Z0_rrvCA9RFMYY6Sx5VEUr0Q7w7hG3rs3YFa1y9swg_KY61e0LU_4w8Ri6-m1Wc63JoC4nQnceVjjQ7kfp2aNL8w_xbVg1yWeksseSuJPWpvPdaXyvOAMuZHhFCEzQsJmQ8bAXCUjIVQds8tw7-YKl61EUs5T3CjutNRjxQQoyo4xzuYv1Nrt-lw1ojNR-A6qj0M"/>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface">Whipped Salted Honey Butter</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4oz jar • Wild wildflower honey</p>
+<p class="font-label-md text-label-md font-bold text-primary mt-0.5">$5.50</p>
+</div>
+</div>
+<button class="p-2.5 rounded-lg bg-surface-container text-primary hover:bg-secondary-fixed transition-colors" id="spread-honey-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<!-- Spread 2 -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3.5">
+<img class="w-14 h-14 rounded-lg object-cover" data-alt="Clear miniature glass sauce bottle containing rich golden bourbon vanilla bean glaze with specks of vanilla seeds on white marble tabletop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpttiELR-8qEKM1rKoRVhxEkJBcqCMmsTY_zbN-h6oigqFV-rZpAFeslyQF0pronnbsVFGBAnz0nWYmiGpTptg-zU81FLDZkkEq0LTxDled1lrezQq0L2UnRJxPf7xBnUnZE94pdb1o8LSzdIKjdamzK3p7kVwYiR1QfhX3UFUZbrZpFsDoK9cqIAO0HNQDq55iK6gCunWvJZjYZmhADdfAemX7B-S9CgUM7Efp30"/>
+<div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface">Bourbon Vanilla Bean Drizzle</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3oz pouch • To warm &amp; pour</p>
+<p class="font-label-md text-label-md font-bold text-primary mt-0.5">$4.00</p>
+</div>
+</div>
+<button class="p-2.5 rounded-lg bg-surface-container text-primary hover:bg-secondary-fixed transition-colors" id="spread-vanilla-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- SECTION 4: Gifting & Handwritten Note -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm">
+<div class="flex items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-3">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-primary-fixed text-primary font-label-lg font-bold">4</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary font-normal">Artisanal Gifting &amp; Baker's Card</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Complimentary unbleached twine and calligraphy card</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="gift-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-primary after:border-surface after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="mt-4 pt-4 space-y-4" id="gift-inputs-panel">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="font-label-sm text-label-sm font-semibold text-on-surface uppercase tracking-wider block mb-1.5">Recipient's Name</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant focus:outline-none ring-1 ring-outline-variant focus:ring-secondary" placeholder="e.g. Eleanor Vance" type="text"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm font-semibold text-on-surface uppercase tracking-wider block mb-1.5">Occasion / Note Heading</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant focus:outline-none ring-1 ring-outline-variant focus:ring-secondary" placeholder="e.g. Happy Sunday Warmth" type="text"/>
+</div>
+</div>
+<div>
+<label class="font-label-sm text-label-sm font-semibold text-on-surface uppercase tracking-wider block mb-1.5">Handwritten Parchment Note (Inscribed in cocoa ink)</label>
+<textarea class="w-full px-3.5 py-2.5 rounded-lg bg-surface font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant focus:outline-none ring-1 ring-outline-variant focus:ring-secondary resize-none" placeholder="Write your heartfelt message here (max 160 characters)..." rows="3"></textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Sticky Order Manifest & Instant Checkout (5 Cols ~ 40%) -->
+<div class="lg:col-span-5 sticky top-24 space-y-6">
+<!-- Main Ledger Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-7 shadow-xl shadow-primary/5">
+<!-- Card Header -->
+<div class="flex items-center justify-between pb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[24px]">receipt_long</span>
+<h2 class="font-headline-md text-headline-md text-primary font-normal">Order Manifest</h2>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-container px-2.5 py-1 rounded-full font-bold">Hearth Pick</span>
+</div>
+<!-- Fulfillment Toggle -->
+<div class="p-1 bg-surface-container rounded-xl grid grid-cols-2 gap-1 mb-5">
+<button class="py-2.5 px-3 rounded-lg font-label-md text-label-md font-semibold text-center transition-all bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center gap-1.5" id="tab-pickup" type="button">
+<span class="material-symbols-outlined text-[16px]">storefront</span>
+              Storefront (Free)
+            </button>
+<button class="py-2.5 px-3 rounded-lg font-label-md text-label-md font-normal text-center transition-all text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1.5" id="tab-delivery" type="button">
+<span class="material-symbols-outlined text-[16px]">moped</span>
+              Local Drop (+$3.50)
+            </button>
+</div>
+<!-- Slot Selector -->
+<div class="mb-5 bg-surface-container-low p-3.5 rounded-xl">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Bakehouse Pick-up Slot</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">calendar_today</span>
+</div>
+<select class="w-full bg-surface-container-lowest py-2 px-3 rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none ring-1 ring-outline-variant font-medium">
+<option>Today • 1:30 PM – 3:00 PM (Warm Oven Slot)</option>
+<option>Today • 3:00 PM – 5:00 PM (Afternoon Pick)</option>
+<option>Tomorrow • 8:30 AM – 10:00 AM (First Hearth Drop)</option>
+<option>Tomorrow • 11:00 AM – 1:00 PM</option>
+</select>
+</div>
+<!-- Itemized Live Order List -->
+<div class="space-y-3.5 pb-5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Selected Provisions</span>
+<!-- Loaf Item -->
+<div class="flex items-start justify-between gap-3 text-on-surface">
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<p class="font-label-lg text-label-lg font-bold" id="manifest-base-name">Brown Butter Classic Loaf</p>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container font-semibold text-secondary">x1</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="manifest-foldins-summary">
+                  + CA Walnuts, 70% Dark Chunks, Streusel Crown
+                </p>
+<p class="font-label-sm text-label-sm text-primary font-medium" id="manifest-sweetness">
+                  Profile: Baker's Standard
+                </p>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-primary shrink-0" id="manifest-base-price">$18.50</span>
+</div>
+<!-- Companion Add-on 1 (Honey Butter) -->
+<div class="flex items-start justify-between gap-3 text-on-surface pt-2" id="manifest-spread-honey">
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<p class="font-body-sm text-body-sm font-semibold">Whipped Salted Honey Butter</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4oz</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Small glass jar</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-label-md text-label-md font-bold text-primary">$5.50</span>
+<button class="text-outline hover:text-error" id="remove-honey-butter" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Gift Parchment Note Item -->
+<div class="flex items-start justify-between gap-3 text-on-surface pt-2">
+<div class="flex-1">
+<p class="font-body-sm text-body-sm font-semibold">Bakehouse Kraft Box &amp; Twine</p>
+<p class="font-label-sm text-label-sm text-secondary font-medium">Includes parchment wrapping</p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold shrink-0">Included</span>
+</div>
+</div>
+<!-- Dotted Divider Line -->
+<div class="w-full my-4 border-b-2 border-dotted border-outline-variant/50"></div>
+<!-- Price Calculation Rows -->
+<div class="space-y-2 pb-5 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between">
+<span>Bakehouse Subtotal</span>
+<span class="font-medium text-on-surface" id="calc-subtotal">$24.00</span>
+</div>
+<div class="flex justify-between">
+<span>Fulfillment (Hearth Counter)</span>
+<span class="text-secondary font-medium" id="calc-fulfillment">Free</span>
+</div>
+<div class="flex justify-between">
+<span>Local Bakery Care &amp; Tax (6%)</span>
+<span class="font-medium text-on-surface" id="calc-tax">$1.44</span>
+</div>
+<div class="flex justify-between pt-2 text-on-surface font-bold text-headline-sm font-headline-sm">
+<span class="text-primary font-normal">Order Total</span>
+<span class="text-primary font-bold" id="calc-grand-total">$25.44</span>
+</div>
+</div>
+<!-- Payment Options Selector -->
+<div class="space-y-2.5 pt-2">
+<!-- Express Apple Pay / GPay button -->
+<button class="w-full py-3 rounded-xl bg-inverse-surface text-inverse-on-surface font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 hover:bg-black transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+              Quick Pay with Apple Pay
+            </button>
+<!-- Regular Card Trigger -->
+<button class="w-full py-3.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold transition-all shadow-md flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span>Reserve Warm Loaf • <span id="cta-total-price">$25.44</span></span>
+</button>
+</div>
+<!-- Reassurance Footer in Ledger -->
+<div class="mt-4 pt-4 flex items-center justify-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+<span class="font-label-sm text-label-sm">Guaranteed fresh baked within 2 hours of pickup</span>
+</div>
+</div>
+<!-- Neighborhood Bakehouse Notice Box -->
+<div class="bg-surface-container-low rounded-2xl p-5 flex items-start gap-3.5">
+<span class="material-symbols-outlined text-secondary text-[24px] mt-0.5">location_on</span>
+<div class="text-left">
+<p class="font-label-md text-label-md font-bold text-on-surface">Storefront Hearth Address</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">412 Maple Street, Downtown Bakehouse Quarter. Ring counter bell if door is latched.</p>
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-bold mt-2 hover:text-secondary transition-colors" href="#">
+              Get Counter Directions <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Dynamic order manifest calculation and interactivity
+  (function initOrderBuilder() {
+    let basePrice = 14.00;
+    let baseName = "Brown Butter Classic Loaf";
+    let foldInTotal = 4.50; // Walnuts ($2.00) + Chocolate ($2.50)
+    let spreadTotal = 5.50; // Honey butter
+    let fulfillmentFee = 0.00;
+    let sweetnessProfile = "Baker's Standard";
+
+    const baseRadioCards = document.querySelectorAll('#loaf-base-group label');
+    const foldInCheckboxes = document.querySelectorAll('.foldin-check');
+    const sweetStandardBtn = document.getElementById('btn-sweet-standard');
+    const sweetMellowBtn = document.getElementById('btn-sweet-mellow');
+    const tabPickup = document.getElementById('tab-pickup');
+    const tabDelivery = document.getElementById('tab-delivery');
+    const giftToggle = document.getElementById('gift-toggle');
+    const giftPanel = document.getElementById('gift-inputs-panel');
+    const honeySpreadRow = document.getElementById('manifest-spread-honey');
+    const removeHoneyBtn = document.getElementById('remove-honey-butter');
+    const addHoneyBtn = document.getElementById('spread-honey-toggle');
+    const addVanillaBtn = document.getElementById('spread-vanilla-toggle');
+
+    const manifestBaseName = document.getElementById('manifest-base-name');
+    const manifestBasePrice = document.getElementById('manifest-base-price');
+    const manifestFoldins = document.getElementById('manifest-foldins-summary');
+    const manifestSweetness = document.getElementById('manifest-sweetness');
+    const calcSubtotal = document.getElementById('calc-subtotal');
+    const calcFulfillment = document.getElementById('calc-fulfillment');
+    const calcTax = document.getElementById('calc-tax');
+    const calcGrandTotal = document.getElementById('calc-grand-total');
+    const ctaTotalPrice = document.getElementById('cta-total-price');
+
+    function updateManifest() {
+      // Calculate foldins
+      let foldinsNames = [];
+      let foldinsCost = 0;
+      foldInCheckboxes.forEach(cb => {
+        if (cb.checked) {
+          foldinsNames.push(cb.dataset.name.split(' ')[0] + ' ' + (cb.dataset.name.split(' ')[1] || ''));
+          foldinsCost += parseFloat(cb.dataset.price);
+        }
+      });
+      foldInTotal = foldinsCost;
+
+      const loafCombined = basePrice + foldInTotal;
+      manifestBaseName.textContent = baseName;
+      manifestBasePrice.textContent = '$' + loafCombined.toFixed(2);
+      manifestFoldins.textContent = foldinsNames.length > 0 ? '+ ' + foldinsNames.join(', ') + ', Streusel Crown' : 'Pure Loaf (No Inclusions), Streusel Crown';
+      manifestSweetness.textContent = 'Profile: ' + sweetnessProfile;
+
+      // Subtotals & Tax
+      const subtotal = loafCombined + spreadTotal;
+      const tax = subtotal * 0.06;
+      const total = subtotal + fulfillmentFee + tax;
+
+      calcSubtotal.textContent = '$' + subtotal.toFixed(2);
+      calcTax.textContent = '$' + tax.toFixed(2);
+      calcGrandTotal.textContent = '$' + total.toFixed(2);
+      ctaTotalPrice.textContent = '$' + total.toFixed(2);
+    }
+
+    // Base loaf radios
+    baseRadioCards.forEach(card => {
+      card.addEventListener('click', () => {
+        baseRadioCards.forEach(c => {
+          c.classList.remove('bg-surface-container-low', 'text-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        card.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        card.classList.add('bg-surface-container-low', 'text-primary');
+        baseName = card.dataset.baseName;
+        basePrice = parseFloat(card.dataset.basePrice);
+        updateManifest();
+      });
+    });
+
+    // Checkboxes for fold-ins
+    foldInCheckboxes.forEach(cb => {
+      cb.addEventListener('change', updateManifest);
+    });
+
+    // Sweetness toggle
+    if (sweetStandardBtn && sweetMellowBtn) {
+      sweetStandardBtn.addEventListener('click', () => {
+        sweetnessProfile = "Baker's Standard";
+        sweetStandardBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        sweetStandardBtn.classList.remove('text-on-surface-variant');
+        sweetMellowBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        sweetMellowBtn.classList.add('text-on-surface-variant');
+        updateManifest();
+      });
+
+      sweetMellowBtn.addEventListener('click', () => {
+        sweetnessProfile = "Mellow Raw Honey (-25%)";
+        sweetMellowBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        sweetMellowBtn.classList.remove('text-on-surface-variant');
+        sweetStandardBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        sweetStandardBtn.classList.add('text-on-surface-variant');
+        updateManifest();
+      });
+    }
+
+    // Fulfillment tabs
+    if (tabPickup && tabDelivery) {
+      tabPickup.addEventListener('click', () => {
+        fulfillmentFee = 0.00;
+        tabPickup.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        tabPickup.classList.remove('text-on-surface-variant');
+        tabDelivery.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        tabDelivery.classList.add('text-on-surface-variant');
+        calcFulfillment.textContent = "Free";
+        calcFulfillment.classList.remove('text-on-surface');
+        calcFulfillment.classList.add('text-secondary');
+        updateManifest();
+      });
+
+      tabDelivery.addEventListener('click', () => {
+        fulfillmentFee = 3.50;
+        tabDelivery.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        tabDelivery.classList.remove('text-on-surface-variant');
+        tabPickup.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        tabPickup.classList.add('text-on-surface-variant');
+        calcFulfillment.textContent = "+$3.50";
+        calcFulfillment.classList.remove('text-secondary');
+        calcFulfillment.classList.add('text-on-surface');
+        updateManifest();
+      });
+    }
+
+    // Honey spread removal
+    if (removeHoneyBtn && honeySpreadRow) {
+      removeHoneyBtn.addEventListener('click', () => {
+        honeySpreadRow.classList.add('hidden');
+        spreadTotal = Math.max(0, spreadTotal - 5.50);
+        updateManifest();
+      });
+    }
+
+    if (addHoneyBtn && honeySpreadRow) {
+      addHoneyBtn.addEventListener('click', () => {
+        if (honeySpreadRow.classList.contains('hidden')) {
+          honeySpreadRow.classList.remove('hidden');
+          spreadTotal += 5.50;
+          updateManifest();
+        }
+      });
+    }
+
+    // Cookie buttons
+    document.querySelectorAll('.add-cookie-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const cPrice = parseFloat(e.currentTarget.dataset.cookiePrice);
+        spreadTotal += cPrice;
+        updateManifest();
+        const origText = e.currentTarget.textContent;
+        e.currentTarget.textContent = "✓ Added to Order";
+        setTimeout(() => {
+          e.currentTarget.textContent = origText;
+        }, 1200);
+      });
+    });
+
+    updateManifest();
+  })();
+</script></main><footer class="w-full bg-surface-container-low mt-space-xl shadow-[0_-4px_24px_-4px_rgba(122,62,29,0.03)]"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl mb-space-xl"><div class="flex flex-col gap-space-sm"><div class="font-headline-sm text-headline-sm text-primary">Butter &amp; Banana</div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">Slow-baked heirloom banana breads, roasted brown butter pastries, and handcrafted treats baked fresh daily in downtown.</p><div class="flex items-center gap-space-sm mt-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">bakery_dining</span><span class="material-symbols-outlined text-[20px]">eco</span><span class="material-symbols-outlined text-[20px]">favorite</span></div></div><div class="flex flex-col gap-space-sm"><div class="font-headline-sm text-headline-sm text-on-surface">Hearth Hours</div><ul class="space-y-1 font-body-sm text-body-sm text-on-surface-variant"><li><span class="font-medium text-on-surface">Tue – Fri:</span> 7:00 AM – 3:00 PM</li><li><span class="font-medium text-on-surface">Saturday:</span> 8:00 AM – 4:00 PM</li><li><span class="font-medium text-on-surface">Sunday:</span> 8:00 AM – 2:00 PM</li><li class="text-secondary font-medium pt-1">Mondays: Resting &amp; Sourcing</li></ul></div><div class="flex flex-col gap-space-sm"><div class="font-headline-sm text-headline-sm text-on-surface">The Bakehouse</div><address class="not-italic font-body-sm text-body-sm text-on-surface-variant space-y-1"><p>412 Maple Street</p><p>Downtown Bakehouse Quarter</p><p class="pt-2 text-primary font-medium">hello@butterandbanana.com</p><p>(555) 234-8901</p></address></div><div class="flex flex-col gap-space-sm"><div class="font-headline-sm text-headline-sm text-on-surface">From the Oven</div><p class="font-body-sm text-body-sm text-on-surface-variant">Receive warm weekly bake schedules, secret seasonal flavors, and oven-drop alerts.</p><div class="flex items-center gap-space-xs"><input class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none ring-1 ring-outline-variant focus:ring-secondary" placeholder="Your email address" type="email"/><button class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary font-label-md text-label-md text-on-primary whitespace-nowrap transition-colors" type="button">Subscribe</button></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Butter &amp; Banana — Baked Delights. Handcrafted with warm butter and roasted bananas.</p><div class="flex items-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant"><a class="hover:text-primary transition-colors" data-path="contact" href="#">Care &amp; Allergy Guide</a><a class="hover:text-primary transition-colors" data-path="order" href="#">Wholesale &amp; Catering</a></div></div></div></footer></body></html>
