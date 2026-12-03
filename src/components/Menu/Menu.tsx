@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function Menu() {
   return (
     <div className="space-y-8">
