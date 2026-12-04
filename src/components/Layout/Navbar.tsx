@@ -34,6 +34,7 @@ export default function Navbar() {
         <nav className="flex flex-wrap items-center gap-space-xs p-1 rounded-full bg-surface-container-low/60">
           {user && <NavLink to="/home" className={navClass}>Home</NavLink>}
           <NavLink to="/menu" className={navClass}>Menu</NavLink>
+          <NavLink to="/about" className={navClass}>About</NavLink>
           <NavLink to="/contact" className={navClass}>Contact</NavLink>
           {user && <NavLink to="/cart" className={navClass}>Cart</NavLink>}
         </nav>

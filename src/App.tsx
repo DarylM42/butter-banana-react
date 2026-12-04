@@ -9,6 +9,7 @@ import Home from './components/Home/Home';
 import Menu from './components/Menu/Menu';
 import Cart from './components/Cart/Cart';
 import Contact from './components/Contact/Contact';
+import About from './components/About/About';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
             {/* PUBLIC: anyone can see these */}
             <Route index element={<Landing />} />
             <Route path="menu" element={<Menu />} />
+            <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
             <Route path="signin" element={<SignIn />} />
             <Route path="signup" element={<SignUp />} />
