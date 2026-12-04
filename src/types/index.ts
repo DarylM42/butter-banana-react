@@ -1,12 +1,14 @@
-// Core data types for the bakery app
+// Menu categories
+export type TreatCategory = "Breads" | "Signature Cookies" | "Sandwich Cookies" | "Bars & Squares";
+
+export type CategoryFilterValue = "All" | TreatCategory;
 
 export interface Treat {
   id: number;
   name: string;
-  category: string;
+  category: TreatCategory;
   price: number;
-  stock: number;
-  isAvailable: boolean;
+  stock: number; // available = stock > 0 (calculated, never store it seperately)
   image?: string;
   description?: string;
 }
