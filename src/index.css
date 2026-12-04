@@ -1,113 +1,157 @@
 @import "tailwindcss";
 
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/*
+  Butter & Banana design tokens, converted from the Google Stitch export
+  (design/stitch/*.html). Stitch used the Tailwind v3 CDN with a JavaScript
+  `tailwind.config`; Tailwind v4 reads its theme from CSS instead.
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  Naming rule: a variable's prefix decides which utilities it creates.
+    --color-primary      ->  bg-primary, text-primary, border-primary ...
+    --spacing-space-md   ->  p-space-md, gap-space-md, mt-space-md ...
+    --font-headline-xl   ->  font-headline-xl
+    --text-headline-xl   ->  text-headline-xl
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  Border radius is not listed: Stitch's values (0.25 / 0.5 / 0.75rem / full)
+  are the same as Tailwind v4's defaults.
+*/
+@theme {
+  /* Colours (bg-*, text-*, border-*, etc.) */
+  --color-background: #fdf9f3;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-inverse-on-surface: #f4f0ea;
+  --color-inverse-primary: #ffb692;
+  --color-inverse-surface: #31302d;
+  --color-on-background: #1c1c18;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffad84;
+  --color-on-primary-fixed: #341100;
+  --color-on-primary-fixed-variant: #713716;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #724400;
+  --color-on-secondary-fixed: #2b1700;
+  --color-on-secondary-fixed-variant: #673d00;
+  --color-on-surface: #1c1c18;
+  --color-on-surface-variant: #53433c;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #e1bb6b;
+  --color-on-tertiary-fixed: #261a00;
+  --color-on-tertiary-fixed-variant: #5c4300;
+  --color-outline: #86736b;
+  --color-outline-variant: #d8c2b8;
+  --color-primary: #5d2808;
+  --color-primary-container: #7a3e1d;
+  --color-primary-fixed: #ffdbcb;
+  --color-primary-fixed-dim: #ffb692;
+  --color-secondary: #875200;
+  --color-secondary-container: #fdb257;
+  --color-secondary-fixed: #ffddba;
+  --color-secondary-fixed-dim: #ffb866;
+  --color-surface: #fdf9f3;
+  --color-surface-bright: #fdf9f3;
+  --color-surface-container: #f1ede7;
+  --color-surface-container-high: #ebe8e2;
+  --color-surface-container-highest: #e6e2dc;
+  --color-surface-container-low: #f7f3ed;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-dim: #dddad4;
+  --color-surface-tint: #8e4d2b;
+  --color-surface-variant: #e6e2dc;
+  --color-tertiary: #493400;
+  --color-tertiary-container: #654a00;
+  --color-tertiary-fixed: #ffdfa0;
+  --color-tertiary-fixed-dim: #e8c170;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  /* Named spacing (p-*, m-*, gap-*, etc.), e.g. gap-space-md, px-gutter */
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.5rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-margin: 2rem;
+
+  /* Font families: font-headline-*, font-body-*, font-label-* */
+  --font-body-lg: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body-md: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body-sm: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline-lg: "Newsreader", Georgia, serif;
+  --font-headline-lg-mobile: "Newsreader", Georgia, serif;
+  --font-headline-md: "Newsreader", Georgia, serif;
+  --font-headline-sm: "Newsreader", Georgia, serif;
+  --font-headline-xl: "Newsreader", Georgia, serif;
+  --font-headline-xl-mobile: "Newsreader", Georgia, serif;
+  --font-label-lg: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label-md: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label-sm: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Font sizes: text-headline-*, text-body-*, text-label-*
+     Each size also sets its line height, letter spacing and weight. */
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg--font-weight: 500;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-lg-mobile--letter-spacing: 0em;
+  --text-headline-lg-mobile--font-weight: 500;
+  --text-headline-md: 26px;
+  --text-headline-md--line-height: 34px;
+  --text-headline-md--font-weight: 500;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--font-weight: 600;
+  --text-headline-xl: 48px;
+  --text-headline-xl--line-height: 56px;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-xl--font-weight: 600;
+  --text-headline-xl-mobile: 34px;
+  --text-headline-xl-mobile--line-height: 42px;
+  --text-headline-xl-mobile--letter-spacing: -0.01em;
+  --text-headline-xl-mobile--font-weight: 600;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.04em;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.06em;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.08em;
+  --text-label-sm--font-weight: 500;
+}
+
+/* Base page styles (from Stitch's <body> classes and <style> block) */
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-surface font-body-md text-body-md text-on-surface antialiased;
+    overscroll-behavior: none;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Stitch helpers: padding that clears phone notches / home bars */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
 }
