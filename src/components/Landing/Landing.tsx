@@ -18,7 +18,7 @@ export default function Landing() {
         </h1>
         <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
           Baked fresh every morning. Browse the menu, then sign in to order, save your
-          favourites and track your treats.
+          favorites and track your treats.
         </p>
 
         <div className="flex flex-wrap gap-space-md">

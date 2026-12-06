@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import { useCart } from '../../hooks/useCart';
 
 // NavLink passes { isActive } so we can highlight the current page (Stitch "pill" style)
 function navClass({ isActive }: { isActive: boolean }) {
@@ -12,10 +13,12 @@ function navClass({ isActive }: { isActive: boolean }) {
 
 export default function Navbar() {
   const { user, signOut } = useAuth();
+  const { itemCount, clearCart } = useCart();
   const navigate = useNavigate();
 
   async function handleSignOut() {
     await signOut();
+    clearCart(); // so the next person on this browser starts with an empty cart
     navigate('/');
   }
 
@@ -27,7 +30,7 @@ export default function Navbar() {
             Butter &amp; Banana
           </span>
           <span className="font-label-sm text-label-sm text-secondary uppercase mt-0.5">
-            Baked Delights • Est. 2021
+            Baked Delights • Est. 2026
           </span>
         </Link>
 
@@ -36,7 +39,10 @@ export default function Navbar() {
           <NavLink to="/menu" className={navClass}>Menu</NavLink>
           <NavLink to="/about" className={navClass}>About</NavLink>
           <NavLink to="/contact" className={navClass}>Contact</NavLink>
-          {user && <NavLink to="/cart" className={navClass}>Cart</NavLink>}
+          {user && <NavLink to="/favorites" className={navClass}>Favorites</NavLink>}
+          <NavLink to="/cart" className={navClass}>
+            Cart{itemCount > 0 && ` (${itemCount})`}
+          </NavLink>
         </nav>
 
         <div className="flex items-center gap-space-sm">

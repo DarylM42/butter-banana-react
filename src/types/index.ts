@@ -15,10 +15,7 @@ export interface Treat {
 
 export interface CartItem {
   treatId: number;
-  treatName: string;
   quantity: number;
-  price: number;
-  totalPrice: number;
 }
 
 export interface Order {

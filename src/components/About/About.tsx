@@ -3,10 +3,9 @@ const OWNER = {
     title: "Founder & Baker",
     quote: "From my heart to your tummy with love",
     photo: "/images/owner-pic.jpg", // lives in public/images/
-    // TODO: replace with Adri's story. Each string becomes its own paragraph.
     story: [
-        "[Write how Butter & Banana started here.]",
-        "[Write about Adri's loves about baking here.]",
+        "Hello friends, I'm Adri your local spicy latina baker.",
+        "I have always loved baking but also treating my friends and loved ones to a warm baked delight so I decided why not start my own company.",
     ],
 };
 
