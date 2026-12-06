@@ -59,7 +59,7 @@ export default function SignUp() {
     <div className="max-w-md mx-auto bg-surface-container-lowest rounded-2xl p-8 shadow-md">
       <h1 className="font-headline-lg text-headline-lg text-primary mb-2">Create your account</h1>
       <p className="font-body-md text-body-md text-on-surface-variant mb-space-lg">
-        Save favourites, check out faster and track your orders.
+        Save favorites, check out faster and track your orders.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-space-md">

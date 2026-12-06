@@ -51,7 +51,7 @@ export default function SignIn() {
     <div className="max-w-md mx-auto bg-surface-container-lowest rounded-2xl p-8 shadow-md">
       <h1 className="font-headline-lg text-headline-lg text-primary mb-2">Welcome back</h1>
       <p className="font-body-md text-body-md text-on-surface-variant mb-space-lg">
-        Sign in to access your cart, favourites and order history.
+        Sign in to access your cart, favorites and order history.
       </p>
 
       {/* noValidate: use our own error messages instead of the browser's pop-ups */}
