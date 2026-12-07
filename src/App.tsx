@@ -13,35 +13,42 @@ import Cart from './components/Cart/Cart';
 import Contact from './components/Contact/Contact';
 import About from './components/About/About';
 import Favorites from './components/Favorites/Favorites';
+import { OrdersProvider } from './context/OrdersProvider';
+import Checkout from './components/Checkout/Checkout';
+import OrderConfirmation from './components/Checkout/OrderConfirmation';
 
 export default function App() {
   return (
     <AuthProvider>
       <FavoritesProvider>
         <CartProvider>
-          <Router>
-            <Routes>
-              <Route element={<Layout />}>
-                {/* PUBLIC: anyone can see these */}
-                <Route index element={<Landing />} />
-                <Route path="menu" element={<Menu />} />
-                <Route path="about" element={<About />} />
-                <Route path="cart" element={<Cart />} />
-                <Route path="contact" element={<Contact />} />
-                <Route path="signin" element={<SignIn />} />
-                <Route path="signup" element={<SignUp />} />
+          <OrdersProvider>
+            <Router>
+              <Routes>
+                <Route element={<Layout />}>
+                  {/* PUBLIC: anyone can see these */}
+                  <Route index element={<Landing />} />
+                  <Route path="menu" element={<Menu />} />
+                  <Route path="about" element={<About />} />
+                  <Route path="cart" element={<Cart />} />
+                  <Route path="contact" element={<Contact />} />
+                  <Route path="signin" element={<SignIn />} />
+                  <Route path="signup" element={<SignUp />} />
 
-                {/* SIGNED-IN ONLY: add checkout, favorites, orders here later */}
-                <Route element={<ProtectedRoute />}>
-                  <Route path="home" element={<Home />} />
-                  <Route path="favorites" element={<Favorites />} />
+                  {/* SIGNED-IN ONLY: order history goes here next */}
+                  <Route element={<ProtectedRoute />}>
+                    <Route path="home" element={<Home />} />
+                    <Route path="favorites" element={<Favorites />} />
+                    <Route path="checkout" element={<Checkout />} />
+                    <Route path="order-confirmation/:orderId" element={<OrderConfirmation />} />
+                  </Route>
+
+                  {/* Unknown URL → back to the landing page */}
+                  <Route path="*" element={<Navigate to="/" replace />} />
                 </Route>
-
-                {/* Unknown URL → back to the landing page */}
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Route>
-            </Routes>
-          </Router>
+              </Routes>
+            </Router>
+          </OrdersProvider>
         </CartProvider>
       </FavoritesProvider>
     </AuthProvider>

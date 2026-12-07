@@ -31,10 +31,20 @@ export const TREATS: Treat[] = [
     { id: 13, name: "Dulce de Leche Linzer", category: "Sandwich Cookies", price: 31.99, stock: 0,
         image: "/images/treats/dulce-de-leche-linzer.jpg" },
     { id: 14, name: "Lemon Bars", category: "Bars & Squares", price: 21.99, stock: 5,
-        image: "images/treats/lemon-bars.jpg" },
+        image: "/images/treats/lemon-bars.jpg" },
     { id: 15, name: "Lemon Blueberry Squares", category: "Bars & Squares", price: 23.99, stock: 4,
         image: "/images/treats/blueberry-lemon.jpg" },
     { id: 16, name: "Coffee Cake Squares", category: "Bars & Squares", price: 25.99, stock: 0 },
     { id: 17, name: "Pecan Squares", category: "Bars & Squares", price: 33.99, stock: 2,
         image: "/images/treats/peacan-squares.jpg" },
 ];
+
+// "Only N left" badge on cards and the Going Fast section on Home use the same limit
+export const LOW_STOCK_LIMIT = 3;
+
+// Featured on the Home page. PLACEHOLDER: pick any treat and write Adri's note.
+// With Supabase this could become an "is_featured" column on the treats table.
+export const BAKERS_PICK = {
+    treatId: 1,
+    note: "My grandmother's recipe, baked low and slow until the top cracks just right. Perfect with your morning coffee.",
+};

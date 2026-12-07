@@ -7,7 +7,7 @@ export interface CartContextValue {
     getQuantity: (treatId: number) => number;
     addToCart: (treat: Treat) => void; // adds 1, never more than the treat's stock
     updateQuantity: (treat: Treat, quantity: number) => void; // for the Cart page
-    removeFromCart: (treatId: number) => void;
+    removeFromCart: (...treatIds: number[]) => void;
     clearCart: () => void;
 }
 

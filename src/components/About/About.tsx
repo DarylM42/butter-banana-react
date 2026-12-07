@@ -30,7 +30,7 @@ export default function About() {
                     {OWNER.title}
                 </p>
 
-                <blockquote className="border-1-4 border-secondary-container pl-space-md">
+                <blockquote className="border-l-4 border-secondary-container pl-space-md">
                     <p className="font-headline-md text-headline-md italic text-primary-container">
                         "{OWNER.quote}"
                     </p>

@@ -39,8 +39,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateQuantity(treat, getQuantity(treat.id) + 1);
     }
 
-    function removeFromCart(treatId: number) {
-        saveItems(items.filter((item) => item.treatId !== treatId));
+    function removeFromCart(...treatIds: number[]) {
+        saveItems(items.filter((item) => !treatIds.includes(item.treatId)));
     }
 
     function clearCart() {
