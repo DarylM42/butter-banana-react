@@ -1,6 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Treat, TreatCategory } from "../../types";
 import { formatPrice } from "../../utils/formatPrice";
+import { LOW_STOCK_LIMIT } from "../../data/treats";
 import { useAuth } from "../../hooks/useAuth";
 import { useCart } from "../../hooks/useCart";
 import { useFavorites } from "../../hooks/useFavorites";
@@ -13,8 +14,6 @@ const CATEGORY_ICONS: Record<TreatCategory, string> = {
     "Sandwich Cookies": "cookie",
     "Bars & Squares": "cake",
 };
-
-const LOW_STOCK_LIMIT = 3;
 
 export default function TreatCard({ treat }: { treat: Treat }) {
     // Context hooks: no props needed to reach the cart, favorites or user

@@ -18,11 +18,31 @@ export interface CartItem {
   quantity: number;
 }
 
-export interface Order {
+export interface OrderItem {
   treatId: number;
-  treatName: string;
+  name: string;
+  price: number;
   quantity: number;
-  totalPrice: number;
+}
+
+export interface DeliveryDetails {
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  zip: string;
+  notes?: string;
+}
+
+export interface Order {
+  id: string;
+  userId: string;
+  createdAt: string; // ISO date string
+  items: OrderItem[];
+  subtotal: number;
+  delivery: DeliveryDetails;
+  status: "placed"; // later: "baking" | "out for delivery" | "delivered"
 }
 
 export interface ContactMessage {
