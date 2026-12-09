@@ -81,7 +81,7 @@ export default function Checkout() {
             });
             // Leave the page first, THEN empty the cart (otherwise this page
             // would flash "your cart is empty" for a moment)
-            navigate(`/order-confirmation/${order.id}`, { replace: true });
+            navigate(`/orders/${order.id}`, { replace: true, state: { justPlaced: true } });
             clearCart();
         } catch (err) {
             setSubmitError(err instanceof Error ? err.message : "Something went wrong. Please try again.");

@@ -40,6 +40,7 @@ export default function Navbar() {
           <NavLink to="/about" className={navClass}>About</NavLink>
           <NavLink to="/contact" className={navClass}>Contact</NavLink>
           {user && <NavLink to="/favorites" className={navClass}>Favorites</NavLink>}
+          {user && <NavLink to="/orders" className={navClass}>Orders</NavLink>}
           <NavLink to="/cart" className={navClass}>
             Cart{itemCount > 0 && ` (${itemCount})`}
           </NavLink>

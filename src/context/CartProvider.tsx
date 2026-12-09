@@ -39,6 +39,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateQuantity(treat, getQuantity(treat.id) + 1);
     }
 
+    // Adds several treats in ONE update (calling addToCart in a loop would hit the
+    // stale-closure problem: each call would start from the same old items list)
+    function addMany(entries: { treat: Treat; quantity: number }[]) {
+        let updated = [...items];
+        for (const { treat, quantity } of entries) {
+            const current = updated.find((item) => item.treatId === treat.id)?.quantity ?? 0;
+            const safeQuantity = Math.min(current + quantity, treat.stock); // never more than stock
+            if (safeQuantity <= 0) continue;
+            updated =
+                current === 0
+                    ? [...updated, { treatId: treat.id, quantity: safeQuantity }]
+                    : updated.map((item) => (item.treatId === treat.id ? { ...item, quantity: safeQuantity } : item));
+        }
+        saveItems(updated);
+    }
+
     function removeFromCart(...treatIds: number[]) {
         saveItems(items.filter((item) => !treatIds.includes(item.treatId)));
     }
@@ -49,7 +65,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     return (
         <CartContext.Provider
-            value={{ items, itemCount, getQuantity, addToCart, updateQuantity, removeFromCart, clearCart }}
+            value={{ items, itemCount, getQuantity, addToCart, addMany, updateQuantity, removeFromCart, clearCart }}
         >
             {children}
         </CartContext.Provider>

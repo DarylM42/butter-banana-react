@@ -15,7 +15,8 @@ import About from './components/About/About';
 import Favorites from './components/Favorites/Favorites';
 import { OrdersProvider } from './context/OrdersProvider';
 import Checkout from './components/Checkout/Checkout';
-import OrderConfirmation from './components/Checkout/OrderConfirmation';
+import OrderHistory from './components/Orders/OrderHistory';
+import OrderDetails from './components/Orders/OrderDetails';
 
 export default function App() {
   return (
@@ -40,7 +41,8 @@ export default function App() {
                     <Route path="home" element={<Home />} />
                     <Route path="favorites" element={<Favorites />} />
                     <Route path="checkout" element={<Checkout />} />
-                    <Route path="order-confirmation/:orderId" element={<OrderConfirmation />} />
+                    <Route path="orders" element={<OrderHistory />} />
+                    <Route path="orders/:orderId" element={<OrderDetails />} />
                   </Route>
 
                   {/* Unknown URL → back to the landing page */}
