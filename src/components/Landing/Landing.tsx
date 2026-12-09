@@ -43,9 +43,8 @@ export default function Landing() {
       </div>
 
       <div className="lg:col-span-5">
-        {/* TODO: swap for your own photo, e.g. put it in public/images/ and use src="/images/hero.jpg" */}
         <img
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5NJsjY-mDVJzMX5jlFffTny188HtLFjzrUOV86Bw0PM8yYlBk9yNwczHI-016eJFsvsNk4Kqkx86mM0Q3ns-QsPQE7Ss7oanJR2FdslschL7-XpzYM4NjhFaTPWKrXWENhinvwyyPVspf6xlOPyFEde1TFLdpI_udefsmTanTUh2k66MIaM31cto_gObyhhk5md4ifKib0TmluCMZa1XmIjJjF2-TcA7FPbSKoJs"
+          src="/images/landing-page-pic.png"
           alt="Banana bread wrapped in brown bakery paper on a wooden counter"
           className="w-full aspect-[4/5] object-cover rounded-2xl shadow-xl bg-surface-container-low"
         />
