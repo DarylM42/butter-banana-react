@@ -1,11 +1,16 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useOrders } from "../../hooks/useOrders";
-import { formatPrice } from "../../utils/formatPrice";
+import { formatDate } from "../../utils/formatDate";
 import { formatOrderNumber } from "../../utils/formatOrderNumber";
+import { formatPrice } from "../../utils/formatPrice";
+import OrderStatusBadge from "./OrderStatusBadge";
 
-// Signed-in only. The order ID comes from the URL: /order-confirmation/:orderId
-export default function OrderConfirmation() {
+// Signed-in only. /orders/:orderId
+// Checkout sends { justPlaced: true } so we can show the "Thank you" version.
+export default function OrderDetails() {
     const { orderId } = useParams();
+    const location = useLocation();
+    const justPlaced = (location.state as { justPlaced?: boolean } | null)?.justPlaced ?? false;
     const { getOrder } = useOrders();
     const order = orderId ? getOrder(orderId) : undefined;
 
@@ -17,8 +22,8 @@ export default function OrderConfirmation() {
                 <p className="font-body-lg text-body-lg text-on-surface-variant">
                     We couldn't find that order. Please check the link and try again.
                 </p>
-                <Link to="/menu" className="font-label-lg text-label-lg text-secondary hover:underline">
-                    Back to the menu
+                <Link to="/orders" className="font-label-lg text-label-lg text-secondary hover:underline">
+                    Back to your orders
                 </Link>
             </div>
         );
@@ -29,20 +34,32 @@ export default function OrderConfirmation() {
 
     return (
         <div className="max-w-2xl mx-auto w-full bg-surface-container-lowest rounded-2xl p-space-lg md:p-space-xl shadow-md flex flex-col gap-space-lg">
-            <div className="flex flex-col items-center text-center gap-space-sm">
-                <span
-                    className="material-symbols-outlined text-[56px] text-secondary"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                    aria-hidden="true"
-                >
-                    check_circle
-                </span>
-                <h1 className="font-headline-lg text-headline-lg text-primary">Thank you, {firstName}!</h1>
-                <p className="font-body-lg text-body-lg text-on-surface-variant">
-                    Your order <strong className="text-on-surface">{formatOrderNumber(order.id)}</strong> has been
-                    placed. We'll start baking soon.
-                </p>
-            </div>
+            {justPlaced ? (
+                <div className="flex flex-col items-center text-center gap-space-sm">
+                    <span
+                        className="material-symbols-outlined text-[56px] text-secondary"
+                        style={{ fontVariationSettings: "'FILL' 1" }}
+                        aria-hidden="true"
+                    >
+                        check_circle
+                    </span>
+                    <h1 className="font-headline-lg text-headline-lg text-primary">Thank you, {firstName}!</h1>
+                    <p className="font-body-lg text-body-lg text-on-surface-variant">
+                        Your order <strong className="text-on-surface">{formatOrderNumber(order.id)}</strong> has been
+                        placed. We'll start baking soon.
+                    </p>
+                </div>
+            ) : (
+                <div className="flex flex-col gap-space-xs">
+                    <div className="flex flex-wrap items-center gap-space-sm">
+                        <h1 className="font-headline-lg text-headline-lg text-primary">
+                            Order {formatOrderNumber(order.id)}
+                        </h1>
+                        <OrderStatusBadge status={order.status} />
+                    </div>
+                    <p className="font-body-md text-body-md text-on-surface-variant">Placed {formatDate(order.createdAt)}</p>
+                </div>
+            )}
 
             <section className="flex flex-col gap-space-sm">
                 <h2 className="font-label-md text-label-md text-secondary uppercase">Order</h2>
@@ -84,12 +101,20 @@ export default function OrderConfirmation() {
                 Payment is collected on delivery (cash or card).
             </p>
 
-            <Link
-                to="/menu"
-                className="self-center px-6 py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors"
-            >
-                Back to the menu
-            </Link>
+            <div className="flex flex-wrap justify-center gap-space-sm">
+                <Link
+                    to="/orders"
+                    className="px-6 py-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors"
+                >
+                    Your orders
+                </Link>
+                <Link
+                    to="/menu"
+                    className="px-6 py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors"
+                >
+                    Back to the menu
+                </Link>
+            </div>
         </div>
     );
 }

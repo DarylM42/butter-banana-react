@@ -47,10 +47,10 @@ export interface Order {
 
 export interface ContactMessage {
   name: string;
-  phone: string;
   email: string;
+  phone?: string; // optional
   message: string;
-  timestamp?: string;
+  createdAt: string; // ISO date string
 }
 
 export interface User {
