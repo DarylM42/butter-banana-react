@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
+import { BAKERY_INFO } from '../../data/bakery';
 
 // Layout is now a "layout route": React Router renders the current page where <Outlet /> is.
 export default function Layout() {
@@ -12,10 +13,16 @@ export default function Layout() {
       </main>
 
       <footer className="bg-primary text-on-primary py-8 mt-12 w-full">
-        <div className="max-w-7xl mx-auto px-4 text-center space-y-2 font-body-sm text-body-sm">
-          <p>Contact: <a href="mailto:example@example.com" className="hover:underline">example@example.com</a></p>
-          <p>Call: <a href="tel:+1234567890" className="hover:underline">+1 234 567 890</a></p>
-          <p className="pt-4 opacity-80">&copy; 2026 Butter & Banana. All rights reserved.</p>
+        <div className="max-w-7xl mx-auto px-6 text-center space-y-2 font-body-sm text-body-sm">
+          <p className="font-headline-sm text-headline-sm">Butter &amp; Banana</p>
+          <p>
+            <a href={`tel:${BAKERY_INFO.phone.replace(/\D/g, '')}`} className="hover:underline">{BAKERY_INFO.phone}</a>
+            {' · '}
+            <a href={`mailto:${BAKERY_INFO.email}`} className="hover:underline break-all">{BAKERY_INFO.email}</a>
+            {' · '}
+            {BAKERY_INFO.instagram}
+          </p>
+          <p className="pt-4 opacity-80">&copy; {new Date().getFullYear()} Butter &amp; Banana. All rights reserved.</p>
         </div>
       </footer>
     </div>
