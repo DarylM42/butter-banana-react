@@ -10,7 +10,7 @@ export interface ReorderResult {
 // "Order again": put an old order's treats back in the cart,
 // checking today's menu and stock (the order only has a snapshot from back then).
 export function useReorder() {
-    const { treats } = useTreats();
+    const { treats, isLoading, error } = useTreats();
     const { getQuantity, addMany } = useCart();
 
     function reorder(order: Order): ReorderResult {
@@ -48,5 +48,5 @@ export function useReorder() {
         return { addedCount, notes };
     }
 
-    return { reorder };
+    return { reorder, canReorder: !isLoading && !error }; // needs the menu first
 }

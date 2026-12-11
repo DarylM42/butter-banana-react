@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { useTreats } from "../../hooks/useTreats";
 import { useFavorites } from "../../hooks/useFavorites";
 import TreatCard from "../Menu/TreatCard";
+import TreatGridSkeleton from "../Menu/TreatGridSkeleton";
+import TreatsError from "../Menu/TreatsError";
 
 // Signed-in only
 export default function Favorites() {
-    const { treats } = useTreats();
+    const { treats, isLoading, error } = useTreats();
     const { favoriteIds } = useFavorites();
 
     // only store IDs, so look up the full treats here
@@ -18,7 +20,11 @@ export default function Favorites() {
                 <h1 className="font-headline-lg text-headline-lg text-primary">Your Favorites</h1>
             </header>
 
-            {favoriteTreats.length === 0 ? (
+            {isLoading ? (
+                <TreatGridSkeleton count={3} />
+            ) : error ? (
+                <TreatsError />
+            ) : favoriteTreats.length === 0 ? (
                 <div className="bg-surface-container-lowest rounded-2xl p-8 shadow-sm flex flex-col items-start gap-space-sm">
                     <p className="font-body-lg text-body-lg text-on-surface-variant">
                         No favorites yet. Tap the heart on any treat to save it here.

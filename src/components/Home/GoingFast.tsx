@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BAKERS_PICK, LOW_STOCK_LIMIT } from "../../data/treats";
+import { LOW_STOCK_LIMIT } from "../../data/treats";
 import { useTreats } from "../../hooks/useTreats";
 import TreatCard from "../Menu/TreatCard";
 
@@ -11,11 +11,11 @@ export default function GoingFast() {
   // Derived: in stock but low, fewest left first. Skip the Baker's Pick (it's already shown above).
   // .filter() makes a new array, so .sort() won't reorder the original treats list.
   const goingFast = treats
-    .filter((t) => t.stock > 0 && t.stock <= LOW_STOCK_LIMIT && t.id !== BAKERS_PICK.treatId)
+    .filter((t) => t.stock > 0 && t.stock <= LOW_STOCK_LIMIT && !t.isFeatured)
     .sort((a, b) => a.stock - b.stock)
     .slice(0, MAX_SHOWN);
 
-  // Nothing running low? Hide the whole section
+  // Still loading, or nothing running low? Hide the whole section
   if (goingFast.length === 0) return null;
 
   return (

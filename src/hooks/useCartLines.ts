@@ -12,7 +12,7 @@ export interface CartLine {
 // so pages get names, prices and pictures. Nothing here is stored: it's all derived.
 export function useCartLines() {
     const { items } = useCart();
-    const { treats } = useTreats();
+    const { treats, isLoading, error } = useTreats();
 
     const lines: CartLine[] = [];
     const missingIds: number[] = []; // in the cart, but no longer on the menu
@@ -21,7 +21,7 @@ export function useCartLines() {
         const treat = treats.find((t) => t.id === item.treatId);
         if (treat) {
             lines.push({ treat, quantity: item.quantity, lineTotal: treat.price * item.quantity });
-        } else {
+        } else if (!isLoading && !error) {
             missingIds.push(item.treatId);
         }
     }
@@ -29,5 +29,5 @@ export function useCartLines() {
     const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
     const itemCount = lines.reduce((sum, line) => sum + line.quantity, 0); // only treats still on the menu
 
-    return { lines, subtotal, itemCount, missingIds };
+    return { lines, subtotal, itemCount, missingIds, isLoading, error };
 }

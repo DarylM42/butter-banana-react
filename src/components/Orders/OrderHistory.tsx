@@ -10,7 +10,7 @@ import OrderStatusBadge from "./OrderStatusBadge";
 // Signed-in only
 export default function OrderHistory() {
     const { orders } = useOrders(); // already newest first
-    const { reorder } = useReorder();
+    const { reorder, canReorder } = useReorder();
 
     // The result of the last "Order again" click, shown under that order
     const [lastReorder, setLastReorder] = useState<(ReorderResult & { orderId: string }) | null>(null);
@@ -72,7 +72,8 @@ export default function OrderHistory() {
                                     <button
                                         type="button"
                                         onClick={() => setLastReorder({ ...reorder(order), orderId: order.id })}
-                                        className="px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors"
+                                        disabled={!canReorder}
+                                        className="px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         Order again
                                     </button>

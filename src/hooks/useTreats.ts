@@ -1,15 +1,10 @@
-import { TREATS } from "../data/treats";
-import type { Treat } from "../types";
+import { useContext } from "react";
+import { TreatsContext } from "../context/treatsContext";
 
-interface UseTreatsResult {
-    treats: Treat[];
-    isLoading: boolean;
-    error: string | null;
-}
-
-// The ONE place components get treats from.
-// MOCK: returns local data instantly. With Supabase this becomes a useEffect fetch
-// (like the Home quote), but the components that call useTreats() won't change.
-export function useTreats(): UseTreatsResult {
-    return { treats: TREATS, isLoading: false, error: null };
+export function useTreats() {
+    const context = useContext(TreatsContext);
+    if (!context) {
+        throw new Error("useTreats must be used inside <TreatsProvider>");
+    }
+    return context;
 }
