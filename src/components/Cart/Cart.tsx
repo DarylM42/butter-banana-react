@@ -3,12 +3,13 @@ import { useAuth } from "../../hooks/useAuth";
 import { useCart } from "../../hooks/useCart";
 import { useCartLines } from "../../hooks/useCartLines";
 import { formatPrice } from "../../utils/formatPrice";
+import TreatsError from "../Menu/TreatsError";
 import QuantityStepper from "./QuantityStepper";
 
 export default function Cart() {
     const { user } = useAuth();
     const { updateQuantity, removeFromCart } = useCart();
-    const { lines, subtotal, itemCount, missingIds } = useCartLines();
+    const { lines, subtotal, itemCount, missingIds, isLoading, error } = useCartLines();
 
     return (
         <div className="flex flex-col gap-space-lg">
@@ -34,7 +35,11 @@ export default function Cart() {
                 </div>
             )}
 
-            {lines.length === 0 ? (
+            {isLoading ? (
+                <p role="status" className="font-body-lg text-body-lg text-on-surface-variant">Loading your cart...</p>
+            ) : error ? (
+                <TreatsError />
+            ) : lines.length === 0 ? (
                 <div className="bg-surface-container-lowest rounded-2xl p-8 shadow-sm flex flex-col items-start gap-space-sm">
                     <p className="font-body-lg text-body-lg text-on-surface-variant">Your cart is empty.</p>
                     <Link

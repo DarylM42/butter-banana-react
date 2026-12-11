@@ -4,6 +4,8 @@ import { CATEGORIES } from "../../data/treats";
 import { useTreats } from "../../hooks/useTreats";
 import CategoryFilter from "./CategoryFilter";
 import TreatCard from "./TreatCard";
+import TreatGridSkeleton from "./TreatGridSkeleton";
+import TreatsError from "./TreatsError";
 
 export default function Menu() {
   const { treats, isLoading, error } = useTreats();
@@ -29,9 +31,9 @@ export default function Menu() {
     </header>
 
     {isLoading ? (
-      <p className="font-body-md text-body-md text-on-surface-variant">Loading the menu...</p>
+      <TreatGridSkeleton />
     ) : error ? (
-      <p role="alert" className="font-body-md text-body-md text-error">{error}</p>
+      <TreatsError />
     ) : (
       <>
         <CategoryFilter

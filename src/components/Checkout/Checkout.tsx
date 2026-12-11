@@ -8,6 +8,7 @@ import { useOrders } from "../../hooks/useOrders";
 import { formatPrice } from "../../utils/formatPrice";
 import { EMAIL_PATTERN, ZIP_PATTERN, isValidPhone } from "../../utils/validation";
 import FormField from "../Auth/FormField";
+import TreatsError from "../Menu/TreatsError";
 
 // Every field is a string while typing; notes is optional
 type Fields = Required<DeliveryDetails>;
@@ -28,7 +29,7 @@ function validate(fields: Fields): Errors {
 export default function Checkout() {
     const { user } = useAuth();
     const { clearCart } = useCart();
-    const { lines, subtotal } = useCartLines();
+    const { lines, subtotal, isLoading, error } = useCartLines();
     const { placeOrder } = useOrders();
     const navigate = useNavigate();
 
@@ -88,6 +89,11 @@ export default function Checkout() {
             setIsSubmitting(false);
         }
     }
+
+    if (isLoading) {
+        return <p role="status" className="font-body-lg text-body-lg text-on-surface-variant">Loading your order...</p>;
+    }
+    if (error) return <TreatsError />;
 
     if (lines.length === 0) {
         return (

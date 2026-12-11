@@ -17,42 +17,45 @@ import { OrdersProvider } from './context/OrdersProvider';
 import Checkout from './components/Checkout/Checkout';
 import OrderHistory from './components/Orders/OrderHistory';
 import OrderDetails from './components/Orders/OrderDetails';
+import { TreatsProvider } from './context/TreatsProvider';
 
 export default function App() {
   return (
     <AuthProvider>
-      <FavoritesProvider>
-        <CartProvider>
-          <OrdersProvider>
-            <Router>
-              <Routes>
-                <Route element={<Layout />}>
-                  {/* PUBLIC: anyone can see these */}
-                  <Route index element={<Landing />} />
-                  <Route path="menu" element={<Menu />} />
-                  <Route path="about" element={<About />} />
-                  <Route path="cart" element={<Cart />} />
-                  <Route path="contact" element={<Contact />} />
-                  <Route path="signin" element={<SignIn />} />
-                  <Route path="signup" element={<SignUp />} />
+      <TreatsProvider>
+        <FavoritesProvider>
+          <CartProvider>
+            <OrdersProvider>
+              <Router>
+                <Routes>
+                  <Route element={<Layout />}>
+                    {/* PUBLIC: anyone can see these */}
+                    <Route index element={<Landing />} />
+                    <Route path="menu" element={<Menu />} />
+                    <Route path="about" element={<About />} />
+                    <Route path="cart" element={<Cart />} />
+                    <Route path="contact" element={<Contact />} />
+                    <Route path="signin" element={<SignIn />} />
+                    <Route path="signup" element={<SignUp />} />
 
-                  {/* SIGNED-IN ONLY: order history goes here next */}
-                  <Route element={<ProtectedRoute />}>
-                    <Route path="home" element={<Home />} />
-                    <Route path="favorites" element={<Favorites />} />
-                    <Route path="checkout" element={<Checkout />} />
-                    <Route path="orders" element={<OrderHistory />} />
-                    <Route path="orders/:orderId" element={<OrderDetails />} />
+                    {/* SIGNED-IN ONLY: order history goes here next */}
+                    <Route element={<ProtectedRoute />}>
+                      <Route path="home" element={<Home />} />
+                      <Route path="favorites" element={<Favorites />} />
+                      <Route path="checkout" element={<Checkout />} />
+                      <Route path="orders" element={<OrderHistory />} />
+                      <Route path="orders/:orderId" element={<OrderDetails />} />
+                    </Route>
+
+                    {/* Unknown URL → back to the landing page */}
+                    <Route path="*" element={<Navigate to="/" replace />} />
                   </Route>
-
-                  {/* Unknown URL → back to the landing page */}
-                  <Route path="*" element={<Navigate to="/" replace />} />
-                </Route>
-              </Routes>
-            </Router>
-          </OrdersProvider>
-        </CartProvider>
-      </FavoritesProvider>
+                </Routes>
+              </Router>
+            </OrdersProvider>
+          </CartProvider>
+        </FavoritesProvider>
+      </TreatsProvider>
     </AuthProvider>
   );
 }

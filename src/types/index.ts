@@ -11,6 +11,8 @@ export interface Treat {
   stock: number; // available = stock > 0 (calculated, never store it seperately)
   image?: string;
   description?: string;
+  isFeatured: boolean; // the Baker's pick
+  featuredNote?: string;
 }
 
 export interface CartItem {

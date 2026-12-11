@@ -1,14 +1,19 @@
-import { BAKERS_PICK } from "../../data/treats";
 import { useTreats } from "../../hooks/useTreats";
 import TreatCard from "../Menu/TreatCard";
+import TreatsError from "../Menu/TreatsError";
 
 export default function BakersPick() {
-  const { treats } = useTreats();
+  const { treats, isLoading, error } = useTreats();
 
-  // We only store the ID, so look up the full treat (like Favorites does)
-  const treat = treats.find((t) => t.id === BAKERS_PICK.treatId);
+  if (isLoading) {
+    return <div aria-hidden="true" className="animate-pulse h-full min-h-96 bg-surface-container-high rounded-2xl" />;
+  }
+  if (error) return <TreatsError />;
 
-  // ID not on the menu anymore? Show nothing rather than a broken card
+  // Set in the database: is_featured is true for at most one treat
+  const treat = treats.find((t) => t.isFeatured);
+
+  // No pick right now? Show nothing
   if (!treat) return null;
 
   return (
@@ -16,10 +21,14 @@ export default function BakersPick() {
       <div className="flex flex-col gap-space-sm">
         <span className="font-label-sm text-label-sm text-secondary uppercase">Baker's Pick</span>
         <h2 className="font-headline-lg text-headline-lg text-primary">{treat.name}</h2>
-        <blockquote className="border-l-4 border-secondary-container pl-space-md">
-          <p className="font-body-lg text-body-lg italic text-on-surface-variant">"{BAKERS_PICK.note}"</p>
-        </blockquote>
-        <span className="font-label-md text-label-md text-primary">— Adri</span>
+        {treat.featuredNote && (
+          <>
+            <blockquote className="border-l-4 border-secondary-container pl-space-md">
+              <p className="font-body-lg text-body-lg italic text-on-surface-variant">"{treat.featuredNote}"</p>
+            </blockquote>
+            <span className="font-label-md text-label-md text-primary">— Adri</span>
+          </>
+        )}
       </div>
 
       {/* Reuse the menu card: picture, price, stock badge, heart and cart buttons for free */}
