@@ -1,71 +1,84 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import type { AuthError, User as SupabaseUser } from "@supabase/supabase-js";
 import type { User } from "../types";
+import { supabase } from "../lib/supabase";
 import { AuthContext } from "./authContext";
 
-/*
-  MOCK AUTH: front-end only, for building the UI before Supabase.
-  - Stores only name/email/id in localStorage, NEVER passwords.
-  - Does not really check passwords (any password works for a registered email).
-  When we add Supabase, only the insides of signUp/signIn/signOut change.
-*/
+// Supabase's user object, the small user shape the app uses
+function toUser(supabaseUser: SupabaseUser): User {
+  const email = supabaseUser.email ?? "";
+  return {
+    id: supabaseUser.id,
+    email,
+    // saved at sign-up (options.data.name). Fall back to the start of the email just in case.
+    name: (supabaseUser.user_metadata.name as string | undefined) ?? email.split("@")[0],
+  };
+}
 
-const SESSION_KEY = "bb-session"; // who is signed in right now
-const ACCOUNTS_KEY = "bb-mock-accounts"; // fake "database" of registered users
-
-function readJson<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback; // corrupted data shouldn't crash the app
+// Supabase's error codes, message a customer understands
+function friendlyMessage(error: AuthError): string {
+  switch (error.code) {
+    case "invalid_credentials":
+      // same message for a wrong email or a wrong password, so the form
+      // can't be used to find out which emails have accounts
+      return "Email or password is incorrect.";
+    case "user_already_exists":
+      return "An account with that email already exists.";
+    case "weak_password":
+      return "Password must be at least 8 characters.";
+    case "email_not_confirmed":
+      return "Please confirm your email address, then sign in.";
+    case "over_request_rate_limit":
+    case "over_email_send_rate_limit":
+      return "Too many attempts. Please wait a minute and try again.";
+    default:
+      console.error(error); // keep the real details for us, in the console
+      return "Something went wrong. Please try again.";
   }
 }
 
-// Pretend network delay, so loading states get exercised like they will with Supabase
-const fakeNetworkDelay = () => new Promise((resolve) => setTimeout(resolve, 400));
-
 export function AuthProvider({ children }: { children: ReactNode }) {
-  // Lazy initial state: read localStorage once, on first render, so a refresh keeps you signed in
-  const [user, setUser] = useState<User | null>(() => readJson<User | null>(SESSION_KEY, null));
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true); // "still chekcing"
+
+  // Supabase saves the session in the browser itself. This listener runs once right away
+  // (with the saved session, if any) and again on every sign-in or sign-out, even in another tab.
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session ? toUser(session.user) : null);
+      setIsLoading(false);
+    });
+    return () => data.subscription.unsubscribe(); // cleanup: stop listening
+  }, []);
 
   async function signUp(name: string, email: string, password: string) {
-    await fakeNetworkDelay();
-    // The server re-checks rules even though the form already did (never trust the client)
-    if (password.length < 8) throw new Error("Password must be at least 8 characters.");
-
-    const accounts = readJson<User[]>(ACCOUNTS_KEY, []);
-    const normalizedEmail = email.trim().toLowerCase();
-    if (accounts.some((account) => account.email === normalizedEmail)) {
-      throw new Error("An account with that email already exists.");
-    }
-
-    const newUser: User = { id: crypto.randomUUID(), name: name.trim(), email: normalizedEmail };
-    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify([...accounts, newUser]));
-    localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
-    setUser(newUser);
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: { data: { name: name.trim() } }, // the database trigger copies this into profiles
+    });
+    if (error) throw new Error(friendlyMessage(error));
+    // No session means Supabase wants the email confirmed first (currently turned off, but just in case)
+    if (!data.session) throw new Error("Please check your email to confirm your account, then sign in.");
+    setUser(toUser(data.session.user)); // update now, so the next page already knows who it is
   }
 
   async function signIn(email: string, password: string) {
-    await fakeNetworkDelay();
-    const accounts = readJson<User[]>(ACCOUNTS_KEY, []);
-    const account = accounts.find((a) => a.email === email.trim().toLowerCase());
-    // Same message whether the email or the password is wrong, so attackers
-    // can't use the form to discover which emails have accounts.
-    if (!account || password.length === 0) {
-      throw new Error("Email or password is incorrect.");
-    }
-    localStorage.setItem(SESSION_KEY, JSON.stringify(account));
-    setUser(account);
+    const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) throw new Error(friendlyMessage(error));
+    setUser(toUser(data.user));
   }
 
   async function signOut() {
-    localStorage.removeItem(SESSION_KEY);
+    const { error } = await supabase.auth.signOut();
+    if (error) throw new Error(friendlyMessage(error));
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, signUp, signIn, signOut }}>
+    <AuthContext.Provider value={{ user, isLoading, signUp, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );
 }
+
