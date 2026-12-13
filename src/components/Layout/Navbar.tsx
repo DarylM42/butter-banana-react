@@ -20,15 +20,17 @@ function mobileNavClass({ isActive }: { isActive: boolean }) {
 }
 
 export default function Navbar() {
-  const { user, signOut } = useAuth();
+  const { user, isLoading, signOut } = useAuth();
   const { itemCount, clearCart } = useCart();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   async function handleSignOut() {
-    await signOut();
-    clearCart(); // so the next person on this browser starts with an empty cart
+    // Leave first: if we're on a signed-in-only page, signing out while still on it
+    // would make ProtectedRoute send us to sign in instead
     navigate('/');
+    await signOut();
+    clearCart(); // so the next person on this browser start with an empty cart
   }
 
   // One list of links, used by both the desktop bar and the mobile panel
@@ -64,7 +66,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden xl:flex items-center gap-space-sm">
-          {user ? (
+          {isLoading ? null : user ? (
             <>
               <span className="font-label-md text-label-md text-on-surface-variant">Hi, {user.name}</span>
               <button type="button" onClick={handleSignOut}
@@ -121,7 +123,7 @@ export default function Navbar() {
           </nav>
 
           <div className="border-t border-outline-variant mt-space-sm pt-space-md flex flex-col gap-space-sm">
-            {user ? (
+            {isLoading ? null : user ? (
               <>
                 <span className="px-4 font-label-md text-label-md text-on-surface-variant">Signed in as {user.name}</span>
                 <button type="button" onClick={handleSignOut}
