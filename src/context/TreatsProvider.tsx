@@ -34,8 +34,10 @@ export function TreatsProvider({ children }: { children: ReactNode }) {
         return () => controller.abort();
     }, [requestId]);
 
+    // First load or after an error: show "Loading...". If a menu is already on screen
+    // (refreshing stock after an order), keep showing it until the new one arrives.
     function reload() {
-        setIsLoading(true);
+        if (treats.length === 0) setIsLoading(true);
         setError(null);
         setRequestId((id) => id + 1);
     }

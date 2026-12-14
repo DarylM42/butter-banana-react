@@ -9,6 +9,7 @@ import { formatPrice } from "../../utils/formatPrice";
 import { EMAIL_PATTERN, ZIP_PATTERN, isValidPhone } from "../../utils/validation";
 import FormField from "../Auth/FormField";
 import TreatsError from "../Menu/TreatsError";
+import { useTreats } from "../../hooks/useTreats";
 
 // Every field is a string while typing; notes is optional
 type Fields = Required<DeliveryDetails>;
@@ -31,6 +32,7 @@ export default function Checkout() {
     const { clearCart } = useCart();
     const { lines, subtotal, isLoading, error } = useCartLines();
     const { placeOrder } = useOrders();
+    const { reload: reloadTreats } = useTreats();
     const navigate = useNavigate();
 
     // Name and email start filled in from the account
@@ -61,15 +63,9 @@ export default function Checkout() {
 
         setIsSubmitting(true);
         try {
-            const order = await placeOrder({
-                // Snapshot of what's being bought, at today's prices
-                items: lines.map(({ treat, quantity }) => ({
-                    treatId: treat.id,
-                    name: treat.name,
-                    price: treat.price,
-                    quantity,
-                })),
-                subtotal,
+            const orderId = await placeOrder({
+                // Only IDs and quantities: the database will set the prices and check stock
+                items: lines.map(({ treat, quantity }) => ({ treatId: treat.id, quantity })),
                 delivery: {
                     name: fields.name.trim(),
                     email: fields.email.trim(),
@@ -82,11 +78,13 @@ export default function Checkout() {
             });
             // Leave the page first, THEN empty the cart (otherwise this page
             // would flash "your cart is empty" for a moment)
-            navigate(`/orders/${order.id}`, { replace: true, state: { justPlaced: true } });
+            navigate(`/orders/${orderId}`, { replace: true, state: { justPlaced: true } });
             clearCart();
+            reloadTreats(); // stock just went down
         } catch (err) {
             setSubmitError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
             setIsSubmitting(false);
+            reloadTreats(); // maybe something sold out: show the latest stock
         }
     }
 
