@@ -8,7 +8,7 @@ import TreatsError from "../Menu/TreatsError";
 // Signed-in only
 export default function Favorites() {
     const { treats, isLoading, error } = useTreats();
-    const { favoriteIds } = useFavorites();
+    const { favoriteIds, isLoading: favoritesLoading, error: favoritesError, reload } = useFavorites();
 
     // only store IDs, so look up the full treats here
     const favoriteTreats = treats.filter((treat) => favoriteIds.includes(treat.id));
@@ -20,10 +20,21 @@ export default function Favorites() {
                 <h1 className="font-headline-lg text-headline-lg text-primary">Your Favorites</h1>
             </header>
 
-            {isLoading ? (
+            {isLoading || favoritesLoading ? (
                 <TreatGridSkeleton count={3} />
             ) : error ? (
                 <TreatsError />
+            ) : favoritesError ? (
+                <div role="alert" className="flex flex-wrap items-center justify-between gap-space-sm bg-error-container text-on-error-container rounded-xl px-4 py-3">
+                    <p className="font-body-md text-body-md">{favoritesError}</p>
+                    <button
+                        type="button"
+                        onClick={reload}
+                        className="px-4 py-2 rounded-full bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors"
+                    >
+                        Try again
+                    </button>
+                </div>
             ) : favoriteTreats.length === 0 ? (
                 <div className="bg-surface-container-lowest rounded-2xl p-8 shadow-sm flex flex-col items-start gap-space-sm">
                     <p className="font-body-lg text-body-lg text-on-surface-variant">
