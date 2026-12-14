@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Treat, TreatCategory } from "../../types";
 import { formatPrice } from "../../utils/formatPrice";
@@ -19,7 +20,8 @@ export default function TreatCard({ treat }: { treat: Treat }) {
     // Context hooks: no props needed to reach the cart, favorites or user
     const { user } = useAuth();
     const { getQuantity, addToCart, updateQuantity } = useCart();
-    const { isFavorite, toggleFavorite } = useFavorites();
+    const { isFavorite, toggleFavorite, isLoading: favoritesLoading } = useFavorites();
+    const [favoriteError, setFavoriteError] = useState<string | null>(null);
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -30,13 +32,19 @@ export default function TreatCard({ treat }: { treat: Treat }) {
     const isMaxInCart = !isSoldOut && quantityInCart >= treat.stock;
     const isFav = isFavorite(treat.id);
 
-    function handleFavoriteClick() {
+    async function handleFavoriteClick() {
         if (!user) {
             // Send them to sign-in, then back to this page afterwards
             navigate("/signin", { state: { from: location.pathname } });
             return;
         }
-        toggleFavorite(treat.id);
+        setFavoriteError(null);
+        try {
+            await toggleFavorite(treat.id); // the heart changes instantly; this waits for the save
+        } catch (err) {
+            console.error(err); // the full story, including the original "cause"
+            setFavoriteError(err instanceof Error ? err.message : "Couldn't save your favorite.");
+        }
     }
 
     return (
@@ -57,9 +65,10 @@ export default function TreatCard({ treat }: { treat: Treat }) {
                 <button
                     type="button"
                     onClick={handleFavoriteClick}
+                    disabled={favoritesLoading} // wait until we know which treats are already hearted
                     aria-pressed={isFav}
                     aria-label={isFav ? `Remove ${treat.name} from favorites` : `Add ${treat.name} to favorites`}
-                    className="absolute top-2 right-2 w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-secondary hover:bg-surface shadow-sm transition-colors"
+                    className="absolute top-2 right-2 w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-secondary hover:bg-surface shadow-sm transition-colors disabled:opacity-50"
                 >
                     <span
                         className="material-symbols-outlined text-[22px]"
@@ -70,6 +79,12 @@ export default function TreatCard({ treat }: { treat: Treat }) {
                     </span>
                 </button>
             </div>
+
+            {favoriteError && (
+                <p role="alert" className="font-body-sm text-body-sm text-error -mt-space-sm mb-space-sm">
+                    {favoriteError}
+                </p>
+            )}
 
             <span className="font-label-sm text-label-sm text-secondary uppercase">{treat.category}</span>
             <h3 className="font-headline-sm text-headline-sm text-primary mt-1">{treat.name}</h3>
