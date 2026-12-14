@@ -73,6 +73,12 @@ export default function Cart() {
                                     <p className="font-body-sm text-body-sm text-on-surface-variant">
                                         {formatPrice(treat.price)} each
                                     </p>
+                                    {/* Stock dropped below what's in the cart because someone else bought some */}
+                                    {quantity > treat.stock && (
+                                        <p className="font-body-sm text-body-sm text-error">
+                                            {treat.stock === 0 ? "Sold out. Please remove it." : `Only ${treat.stock} left. Please lower the quantity.`}
+                                        </p>
+                                    )}
                                     <button
                                         type="button"
                                         onClick={() => removeFromCart(treat.id)}

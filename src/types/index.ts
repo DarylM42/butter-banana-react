@@ -21,7 +21,7 @@ export interface CartItem {
 }
 
 export interface OrderItem {
-  treatId: number;
+  treatId: number | null; // null if the treat was later removed from the menu
   name: string;
   price: number;
   quantity: number;
@@ -37,6 +37,9 @@ export interface DeliveryDetails {
   notes?: string;
 }
 
+// Must match the check on orders.status in supabase/schema.sql
+export type OrderStatus = "placed" | "baking" | "out_for_delivery" | "delivered" | "cancelled";
+
 export interface Order {
   id: string;
   userId: string;
@@ -44,7 +47,7 @@ export interface Order {
   items: OrderItem[];
   subtotal: number;
   delivery: DeliveryDetails;
-  status: "placed"; // later: "baking" | "out for delivery" | "delivered"
+  status: OrderStatus; 
 }
 
 export interface ContactMessage {

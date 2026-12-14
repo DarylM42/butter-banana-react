@@ -6,10 +6,11 @@ import { formatDate } from "../../utils/formatDate";
 import { formatOrderNumber } from "../../utils/formatOrderNumber";
 import { formatPrice } from "../../utils/formatPrice";
 import OrderStatusBadge from "./OrderStatusBadge";
+import OrdersError from "./OrdersError";
 
 // Signed-in only
 export default function OrderHistory() {
-    const { orders } = useOrders(); // already newest first
+    const { orders, isLoading, error } = useOrders(); // already newest first
     const { reorder, canReorder } = useReorder();
 
     // The result of the last "Order again" click, shown under that order
@@ -22,7 +23,11 @@ export default function OrderHistory() {
                 <h1 className="font-headline-lg text-headline-lg text-primary">Order History</h1>
             </header>
 
-            {orders.length === 0 ? (
+            {isLoading ? (
+                <p role="status" className="font-body-lg text-body-lg text-on-surface-variant">Loading your orders...</p>
+            ) : error ? (
+                <OrdersError />
+            ) : orders.length === 0 ? (
                 <div className="bg-surface-container-lowest rounded-2xl p-8 shadow-sm flex flex-col items-start gap-space-sm">
                     <p className="font-body-lg text-body-lg text-on-surface-variant">You haven't placed any orders yet.</p>
                     <Link

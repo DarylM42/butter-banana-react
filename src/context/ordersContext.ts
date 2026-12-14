@@ -1,15 +1,18 @@
 import { createContext } from "react";
-import type { DeliveryDetails, Order, OrderItem } from "../types";
+import type { DeliveryDetails, Order } from "../types";
+import type { NewOrderItem } from "../services/orders";
 
 export interface NewOrder {
-    items: OrderItem[];
-    subtotal: number;
+    items: NewOrderItem[]; // just IDs and quantities: the database sets the prices
     delivery: DeliveryDetails;
 }
 
 export interface OrdersContextValue {
     orders: Order[]; // the signed-in users orders, newest first ([] when signed out)
-    placeOrder: (newOrder: NewOrder) => Promise<Order>;
+    isLoading: boolean;
+    error: string | null;
+    reload: () => void;
+    placeOrder: (newOrder: NewOrder) => Promise<string>; // resolves to the new order's ID; throws a customer-friendly message
     getOrder: (orderId: string) => Order | undefined;
 }
 

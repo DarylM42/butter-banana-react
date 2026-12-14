@@ -1,41 +1,64 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Order } from "../types";
 import { useAuth } from "../hooks/useAuth";
-import { readJson, writeJson } from "../utils/storage";
+import { fetchOrders, placeOrder as placeOrderInDb } from "../services/orders";
 import { OrdersContext, type NewOrder } from "./ordersContext";
 
-// MOCK: every user's orders in one list, each tagged with userId.
-// This mirrors the Supabase "orders" table, where RLS will only return your own rows.
-const ORDERS_KEY = "bb-orders";
-
-function fakeNetworkDelay(ms = 600) {
-    return new Promise((res) => setTimeout(res, ms));
-}
+// Same pattern as FavoritesProvider: state remembers which user it belongs to.
+type Loaded = { userId: string; orders: Order[] };
+type LoadError = { userId: string; message: string };
 
 export function OrdersProvider({ children }: { children: ReactNode }) {
     const { user } = useAuth();
-    const [allOrders, setAllOrders] = useState<Order[]>(() => readJson<Order[]>(ORDERS_KEY, []));
+    const userId = user?.id ?? null;
 
-    // only the signed-in user's orders
-    const orders = user ? allOrders.filter((order) => order.userId === user.id) : [];
+    const [loaded, setLoaded] = useState<Loaded | null>(null);
+    const [loadError, setLoadError] = useState<LoadError | null>(null);
+    const [requestId, setRequestId] = useState(0);
 
-    async function placeOrder(newOrder: NewOrder): Promise<Order> {
-        if (!user) throw new Error("Please sign in to place an order.");
+    const orders = loaded && loaded.userId === userId ? loaded.orders : [];
+    const error = loadError && loadError.userId === userId ? loadError.message : null;
+    const isLoading = userId !== null && loaded?.userId !== userId && error === null;
 
-        await fakeNetworkDelay(); // pretending we're talking to a server
+    useEffect(() => {
+        if (!userId) return;
+        const controller = new AbortController();
 
-        const order: Order = {
-            ...newOrder,
-            id: crypto.randomUUID(),
-            userId: user.id,
-            createdAt: new Date().toISOString(),
-            status: "placed",
-        };
+        fetchOrders(userId, controller.signal)
+            .then((list) => {
+                if (!controller.signal.aborted) setLoaded({ userId, orders: list });
+            })
+            .catch((err) => {
+                if (controller.signal.aborted) return;
+                console.error(err);
+                setLoadError({ userId, message: "Sorry, we couldn't load your orders." });
+            });
 
-        const updated = [order, ...allOrders]; // newest first
-        setAllOrders(updated);
-        writeJson(ORDERS_KEY, updated);
-        return order;
+        return () => controller.abort();
+    }, [userId, requestId]);
+
+    function reload() {
+        setLoadError(null);
+        setLoaded(null);
+        setRequestId((id) => id + 1);
+    }
+
+    async function placeOrder(newOrder: NewOrder): Promise<string> {
+        if (!userId) throw new Error("Please sign in to place an order.");
+
+        // Throws a friendly message if it fails (sold out, signed out...). Nothing is saved then.
+        const orderId = await placeOrderInDb(newOrder.items, newOrder.delivery);
+
+        // The order IS placed now. Fetch the list again so the new order is in it
+        // before Checkout opens its page. If only this refresh fails, don't tell the
+        // customer their order failed: load again in the background instead.
+        try {
+            setLoaded({ userId, orders: await fetchOrders(userId) });
+        } catch (err) {
+            console.error(err);
+            reload();
+        }
+        return orderId;
     }
 
     function getOrder(orderId: string) {
@@ -43,7 +66,7 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
     }
 
     return (
-        <OrdersContext.Provider value={{ orders, placeOrder, getOrder }}>
+        <OrdersContext.Provider value={{ orders, isLoading, error, reload, placeOrder, getOrder }}>
             {children}
         </OrdersContext.Provider>
     );

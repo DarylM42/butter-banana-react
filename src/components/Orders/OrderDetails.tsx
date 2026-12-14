@@ -3,6 +3,7 @@ import { useOrders } from "../../hooks/useOrders";
 import { formatDate } from "../../utils/formatDate";
 import { formatOrderNumber } from "../../utils/formatOrderNumber";
 import { formatPrice } from "../../utils/formatPrice";
+import OrdersError from "./OrdersError";
 import OrderStatusBadge from "./OrderStatusBadge";
 
 // Signed-in only. /orders/:orderId
@@ -11,8 +12,14 @@ export default function OrderDetails() {
     const { orderId } = useParams();
     const location = useLocation();
     const justPlaced = (location.state as { justPlaced?: boolean } | null)?.justPlaced ?? false;
-    const { getOrder } = useOrders();
+    const { getOrder, isLoading, error } = useOrders();
     const order = orderId ? getOrder(orderId) : undefined;
+
+    // Check these first or "Order not found" would flash while the orders load
+    if (isLoading) {
+        return <p role="status" className="font-body-lg text-body-lg text-on-surface-variant">Loading your order...</p>;
+    }
+    if (error) return <OrdersError />;
 
     // Wrong ID, or someone else's order
     if (!order) {
@@ -64,8 +71,8 @@ export default function OrderDetails() {
             <section className="flex flex-col gap-space-sm">
                 <h2 className="font-label-md text-label-md text-secondary uppercase">Order</h2>
                 <ul className="flex flex-col gap-space-xs">
-                    {order.items.map((item) => (
-                        <li key={item.treatId} className="flex justify-between gap-space-sm font-body-md text-body-md text-on-surface">
+                    {order.items.map((item, index) => (
+                        <li key={index} className="flex justify-between gap-space-sm font-body-md text-body-md text-on-surface">
                             <span>
                                 {item.quantity} × {item.name}
                             </span>
