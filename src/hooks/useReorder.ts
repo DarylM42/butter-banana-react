@@ -11,7 +11,7 @@ export interface ReorderResult {
 // checking today's menu and stock (the order only has a snapshot from back then).
 export function useReorder() {
     const { treats, isLoading, error } = useTreats();
-    const { getQuantity, addMany } = useCart();
+    const { getQuantity, addMany, isLoading: cartLoading, error: cartError } = useCart();
 
     function reorder(order: Order): ReorderResult {
         const entries: { treat: Treat; quantity: number }[] = [];
@@ -48,5 +48,5 @@ export function useReorder() {
         return { addedCount, notes };
     }
 
-    return { reorder, canReorder: !isLoading && !error }; // needs the menu first
+    return { reorder, canReorder: !isLoading && !error && !cartLoading && !cartError }; // needs the menu and the cart first
 }

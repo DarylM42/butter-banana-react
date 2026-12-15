@@ -21,8 +21,19 @@ function validate(fields: Fields): Errors {
     return errors;
 }
 
-// Public page. Signed-in customers get their name and email filled in.
+// Public page. Waits until we know who's signed in, because the form only
+// fills in the name and email once, when it first appears.
 export default function Contact() {
+    const { user, isLoading } = useAuth();
+
+    if (isLoading) {
+        return <p role="status" className="font-body-lg text-body-lg text-on-surface-variant">Loading...</p>;
+    }
+    return <ContactPage key={user?.id ?? "guest"} />; // a different person gets a fresh form
+}
+
+// Signed-in customers get their name and email filled in.
+function ContactPage() {
     const { user } = useAuth();
 
     function emptyForm(): Fields {
@@ -49,12 +60,15 @@ export default function Contact() {
 
         setIsSubmitting(true);
         try {
-            await sendContactMessage({
-                name: fields.name.trim(),
-                email: fields.email.trim(),
-                phone: fields.phone.trim() || undefined,
-                message: fields.message.trim(),
-            });
+            await sendContactMessage(
+                {
+                    name: fields.name.trim(),
+                    email: fields.email.trim(),
+                    phone: fields.phone.trim() || undefined,
+                    message: fields.message.trim(),
+                },
+                user?.id ?? null // lets Adriana see which customer wrote it
+            );
             setSentTo(fields.name.trim().split(" ")[0]);
             setFields(emptyForm());
         } catch {

@@ -9,7 +9,7 @@ import QuantityStepper from "./QuantityStepper";
 export default function Cart() {
     const { user } = useAuth();
     const { updateQuantity, removeFromCart } = useCart();
-    const { lines, subtotal, itemCount, missingIds, isLoading, error } = useCartLines();
+    const { lines, subtotal, itemCount, missingIds, isLoading, error, cartError } = useCartLines();
 
     return (
         <div className="flex flex-col gap-space-lg">
@@ -39,6 +39,8 @@ export default function Cart() {
                 <p role="status" className="font-body-lg text-body-lg text-on-surface-variant">Loading your cart...</p>
             ) : error ? (
                 <TreatsError />
+            ) : cartError ? (
+                <p className="font-body-lg text-body-lg text-on-surface-variant">Your cart isn't available right now.</p>
             ) : lines.length === 0 ? (
                 <div className="bg-surface-container-lowest rounded-2xl p-8 shadow-sm flex flex-col items-start gap-space-sm">
                     <p className="font-body-lg text-body-lg text-on-surface-variant">Your cart is empty.</p>

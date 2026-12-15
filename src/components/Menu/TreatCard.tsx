@@ -19,7 +19,7 @@ const CATEGORY_ICONS: Record<TreatCategory, string> = {
 export default function TreatCard({ treat }: { treat: Treat }) {
     // Context hooks: no props needed to reach the cart, favorites or user
     const { user } = useAuth();
-    const { getQuantity, addToCart, updateQuantity } = useCart();
+    const { getQuantity, addToCart, updateQuantity, isLoading: cartLoading, error: cartError } = useCart();
     const { isFavorite, toggleFavorite, isLoading: favoritesLoading } = useFavorites();
     const [favoriteError, setFavoriteError] = useState<string | null>(null);
     const navigate = useNavigate();
@@ -128,7 +128,7 @@ export default function TreatCard({ treat }: { treat: Treat }) {
                     <button
                         type="button"
                         onClick={() => addToCart(treat)}
-                        disabled={isSoldOut}
+                        disabled={isSoldOut || cartLoading || cartError !== null} // wait until we know what's already in the cart
                         className="w-full px-4 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors disabled:bg-surface-variant disabled:text-on-surface-variant disabled:cursor-not-allowed"
                     >
                         {isSoldOut ? "Sold out" : "Add to cart"}
