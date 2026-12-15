@@ -21,7 +21,7 @@ function mobileNavClass({ isActive }: { isActive: boolean }) {
 
 export default function Navbar() {
   const { user, isLoading, signOut } = useAuth();
-  const { itemCount, clearCart } = useCart();
+  const { itemCount } = useCart();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -30,7 +30,6 @@ export default function Navbar() {
     // would make ProtectedRoute send us to sign in instead
     navigate('/');
     await signOut();
-    clearCart(); // so the next person on this browser start with an empty cart
   }
 
   // One list of links, used by both the desktop bar and the mobile panel

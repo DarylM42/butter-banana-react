@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
+import CartNotice from '../Cart/CartNotice';
 import { BAKERY_INFO } from '../../data/bakery';
 
 // Layout is now a "layout route": React Router renders the current page where <Outlet /> is.
@@ -25,6 +26,7 @@ export default function Layout() {
           <p className="pt-4 opacity-80">&copy; {new Date().getFullYear()} Butter &amp; Banana. All rights reserved.</p>
         </div>
       </footer>
+      <CartNotice />
     </div>
   );
 }

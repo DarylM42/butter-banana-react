@@ -30,7 +30,7 @@ function validate(fields: Fields): Errors {
 export default function Checkout() {
     const { user } = useAuth();
     const { clearCart } = useCart();
-    const { lines, subtotal, isLoading, error } = useCartLines();
+    const { lines, subtotal, isLoading, error, cartError } = useCartLines();
     const { placeOrder } = useOrders();
     const { reload: reloadTreats } = useTreats();
     const navigate = useNavigate();
@@ -92,6 +92,10 @@ export default function Checkout() {
         return <p role="status" className="font-body-lg text-body-lg text-on-surface-variant">Loading your order...</p>;
     }
     if (error) return <TreatsError />;
+
+    if (cartError) {
+        return <p className="font-body-lg text-body-lg text-on-surface-variant">Your cart isn't available right now.</p>;
+    }
 
     if (lines.length === 0) {
         return (

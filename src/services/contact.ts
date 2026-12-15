@@ -1,14 +1,19 @@
+import { supabase } from "../lib/supabase";
 import type { ContactMessage } from "../types";
-import { readJson, writeJson } from "../utils/storage";
 
-// The ONE place contact messages are sent from.
-// MOCK: saves to localStorage. With Supabase this becomes an insert into a
-// "contact_messages" table, and the Contact page won't need to change.
-const MESSAGES_KEY = "bb-contact-messages";
-
-export async function sendContactMessage(message: Omit<ContactMessage, "createdAt">): Promise<void> {
-    await new Promise((res) => setTimeout(res, 600)); // simulated network delay
-
-    const saved = readJson<ContactMessage[]>(MESSAGES_KEY, []);
-    writeJson(MESSAGES_KEY, [...saved, { ...message, createdAt: new Date().toISOString() }]);
+// The one place contact messages are sent from.
+// Anyone can send one, but only admins can read them (policies in schema.sql).
+// The database fils in created_at itself.
+export async function sendContactMessage(
+    message: Omit<ContactMessage, "createdAt">,
+    userId: string | null // null for guests
+) : Promise<void> {
+    const { error } = await supabase.from("contact_messages").insert({
+        user_id: userId,
+        name: message.name,
+        email: message.email,
+        phone: message.phone ?? null,
+        message: message.message,
+    });
+    if (error) throw error;
 }
