@@ -32,7 +32,7 @@ export function TreatsProvider({ children }: { children: ReactNode }) {
 
         loadTreats();
         return () => controller.abort();
-    }, [requestId]);
+    }, [requestId]);    
 
     // First load or after an error: show "Loading...". If a menu is already on screen
     // (refreshing stock after an order), keep showing it until the new one arrives.
@@ -42,7 +42,17 @@ export function TreatsProvider({ children }: { children: ReactNode }) {
         setRequestId((id) => id + 1);
     }
 
+    // Like reload, but the caller can wait until the new menu is here
+    async function refresh() {
+        try {
+            setTreats(await fetchTreats());
+        } catch (err) {
+            console.error(err);
+            reload(); // try once more; this one shows the error if it fails too
+        }
+    }
+
     return (
-        <TreatsContext.Provider value={{ treats, isLoading, error, reload }}>{children}</TreatsContext.Provider>
+        <TreatsContext.Provider value={{ treats, isLoading, error, reload, refresh }}>{children}</TreatsContext.Provider>
     );
 }

@@ -1,7 +1,7 @@
 import { supabase } from "../lib/supabase";
 import type { Treat, TreatCategory } from "../types";
 
-const IMAGE_BUCKET = "treat-images";
+export const IMAGE_BUCKET = "treat-images";
 
 // A row exactly as the database stores it
 interface TreatRow {
@@ -27,6 +27,7 @@ function toTreat(row: TreatRow): Treat {
         image: row.image_path
             ? supabase.storage.from(IMAGE_BUCKET).getPublicUrl(row.image_path).data.publicUrl
             : undefined,
+        imagePath: row.image_path ?? undefined,
         description: row.description ?? undefined,
         isFeatured: row.is_featured,
         featuredNote: row.featured_note ?? undefined,
@@ -34,12 +35,14 @@ function toTreat(row: TreatRow): Treat {
 }
 
 // The one place the menu is read from the database
-export async function fetchTreats(signal: AbortSignal): Promise<Treat[]> {
-    const { data, error } = await supabase
+export async function fetchTreats(signal?: AbortSignal): Promise<Treat[]> {
+    let query = supabase
         .from("treats")
         .select("id, name, category, price, stock, image_path, description, is_featured, featured_note")
-        .order("id")
-        .abortSignal(signal);
+        .order("id");
+    if (signal) query = query.abortSignal(signal);
+
+    const { data, error } = await query;
 
     // Supabase doesn't throw when something goes wrong/ it returns an error, so we throw it
     if (error) throw error;

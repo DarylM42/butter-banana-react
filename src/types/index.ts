@@ -9,7 +9,8 @@ export interface Treat {
   category: TreatCategory;
   price: number;
   stock: number; // available = stock > 0 (calculated, never store it seperately)
-  image?: string;
+  image?: string; // full link, for showing the picture
+  imagePath?: string; // file name in Supabase Storage, for the admin page
   description?: string;
   isFeatured: boolean; // the Baker's pick
   featuredNote?: string;

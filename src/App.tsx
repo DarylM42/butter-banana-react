@@ -4,6 +4,9 @@ import { FavoritesProvider } from './context/FavoritesProvider';
 import { CartProvider } from './context/CartProvider';
 import Layout from './components/Layout/Layout';
 import ProtectedRoute from './components/Auth/ProtectedRoute';
+import AdminRoute from './components/Auth/AdminRoute';
+import ManageMenu from './components/Admin/ManageMenu';
+import TreatForm from './components/Admin/TreatForm';
 import Landing from './components/Landing/Landing';
 import SignIn from './components/Auth/SignIn';
 import SignUp from './components/Auth/SignUp';
@@ -45,6 +48,12 @@ export default function App() {
                       <Route path="checkout" element={<Checkout />} />
                       <Route path="orders" element={<OrderHistory />} />
                       <Route path="orders/:orderId" element={<OrderDetails />} />
+                      {/* ADMIN ONLY */}
+                      <Route element={<AdminRoute />}>
+                        <Route path="admin" element={<ManageMenu />} />
+                        <Route path="admin/treats/new" element={<TreatForm />} />
+                        <Route path="admin/treats/:treatId" element={<TreatForm />} />
+                      </Route>
                     </Route>
 
                     {/* Unknown URL → back to the landing page */}
