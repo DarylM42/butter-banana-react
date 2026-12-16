@@ -20,7 +20,7 @@ function mobileNavClass({ isActive }: { isActive: boolean }) {
 }
 
 export default function Navbar() {
-  const { user, isLoading, signOut } = useAuth();
+  const { user, isLoading, isAdmin, signOut } = useAuth();
   const { itemCount } = useCart();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -41,7 +41,8 @@ export default function Navbar() {
     { to: '/favorites', label: 'Favorites', signedInOnly: true },
     { to: '/orders', label: 'Orders', signedInOnly: true },
     { to: '/cart', label: itemCount > 0 ? `Cart (${itemCount})` : 'Cart' },
-  ].filter((link) => !link.signedInOnly || user);
+    { to: '/admin', label: 'Admin', adminOnly: true },
+  ].filter((link) => (!link.signedInOnly || user) && (!link.adminOnly || isAdmin));
 
   return (
     <header className="sticky top-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_10px_30px_-4px_rgba(122,62,29,0.06)]">

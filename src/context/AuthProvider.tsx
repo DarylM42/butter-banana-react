@@ -39,7 +39,15 @@ function friendlyMessage(error: AuthError): string {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true); // "still chekcing"
+  const [isLoading, setIsLoading] = useState(true); // "still checking"
+
+  // Whose role we've read, and what it was (tagged with the user, like favorites)
+  const [roleCheck, setRoleCheck] = useState<{ userId: string; isAdmin: boolean } | null>(null);
+
+  const userId = user?.id ?? null;
+  const checkedRole = roleCheck && roleCheck.userId === userId ? roleCheck : null;
+  const isAdmin = checkedRole?.isAdmin ?? false;
+  const isCheckingAdmin = userId !== null && checkedRole === null;
 
   // Supabase saves the session in the browser itself. This listener runs once right away
   // (with the saved session, if any) and again on every sign-in or sign-out, even in another tab.
@@ -50,6 +58,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     return () => data.subscription.unsubscribe(); // cleanup: stop listening
   }, []);
+
+  // The role lives in the profiles table, so look it up whenever the user changes
+  useEffect(() => {
+    if (!userId) return;
+    const controller = new AbortController();
+
+    supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", userId)
+      .abortSignal(controller.signal)
+      .single()
+      .then(({ data, error }) => {
+        if (controller.signal.aborted) return;
+        if (error) console.error(error); // can't tell? Then treat them as a customer
+        setRoleCheck({ userId, isAdmin: data?.role === "admin" });
+      });
+
+    return () => controller.abort();
+  }, [userId]);
 
   async function signUp(name: string, email: string, password: string) {
     const { data, error } = await supabase.auth.signUp({
@@ -76,7 +104,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, signUp, signIn, signOut }}>
+    <AuthContext.Provider value={{ user, isLoading, isAdmin, isCheckingAdmin, signUp, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );

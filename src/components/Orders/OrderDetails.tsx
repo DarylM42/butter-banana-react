@@ -75,6 +75,12 @@ export default function OrderDetails() {
                         <li key={index} className="flex justify-between gap-space-sm font-body-md text-body-md text-on-surface">
                             <span>
                                 {item.quantity} × {item.name}
+                                {/* The treat was removed later. The order still has its name and price. */}
+                                {item.treatId === null && (
+                                    <span className="block font-body-sm text-body-sm text-on-surface-variant italic">
+                                        No longer on the menu
+                                    </span>
+                                )}
                             </span>
                             <span>{formatPrice(item.price * item.quantity)}</span>
                         </li>
