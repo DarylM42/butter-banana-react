@@ -59,6 +59,15 @@ export interface ContactMessage {
   createdAt: string; // ISO date string
 }
 
+export interface AboutInfo {
+  name: string;
+  title: string;
+  quote: string;
+  story: string; // a blank line starts a new paragraph
+  photo: string; // full link, for showing the picture
+  photoPath?: string; // file name in Supabase Storage, for the edit form
+}
+
 export interface User {
   id: string;
   name: string;

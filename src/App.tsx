@@ -7,6 +7,7 @@ import ProtectedRoute from './components/Auth/ProtectedRoute';
 import AdminRoute from './components/Auth/AdminRoute';
 import ManageMenu from './components/Admin/ManageMenu';
 import TreatForm from './components/Admin/TreatForm';
+import AboutForm from './components/Admin/AboutForm';
 import Landing from './components/Landing/Landing';
 import SignIn from './components/Auth/SignIn';
 import SignUp from './components/Auth/SignUp';
@@ -53,6 +54,7 @@ export default function App() {
                         <Route path="admin" element={<ManageMenu />} />
                         <Route path="admin/treats/new" element={<TreatForm />} />
                         <Route path="admin/treats/:treatId" element={<TreatForm />} />
+                        <Route path="admin/about" element={<AboutForm />} />
                       </Route>
                     </Route>
 
