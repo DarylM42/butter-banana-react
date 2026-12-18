@@ -48,7 +48,8 @@ export interface Order {
   items: OrderItem[];
   subtotal: number;
   delivery: DeliveryDetails;
-  status: OrderStatus; 
+  status: OrderStatus;
+  stockReturned: boolean; // cancelled and its treats went back in stock 
 }
 
 export interface ContactMessage {

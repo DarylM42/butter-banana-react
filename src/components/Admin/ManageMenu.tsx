@@ -26,6 +26,12 @@ export default function ManageMenu() {
                         Refresh stock
                     </button>
                     <Link
+                        to="/admin/orders"
+                        className="px-6 py-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors"
+                    >
+                        Orders
+                    </Link>
+                    <Link
                         to="/admin/about"
                         className="px-6 py-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors"
                     >

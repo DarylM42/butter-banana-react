@@ -1,13 +1,5 @@
 import type { OrderStatus } from "../../types";
-
-// Customer-friendly wording for each status
-const STATUS_LABELS: Record<OrderStatus, string> = {
-    placed: "Placed",
-    baking: "Baking",
-    out_for_delivery: "Out for delivery",
-    delivered: "Delivered",
-    cancelled: "Cancelled",
-};
+import { STATUS_LABELS } from "../../utils/orderStatus";
 
 export default function OrderStatusBadge({ status }: { status: OrderStatus }) {
     return (
