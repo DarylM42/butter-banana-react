@@ -3,10 +3,11 @@ import type { DeliveryDetails, Order, OrderStatus } from "../types";
 
 // The one place orders are read and placed.
 
-interface OrderRow {
+export interface OrderRow {
     id: string;
     user_id: string;
     status: OrderStatus;
+    stock_returned: boolean;
     subtotal: number;
     delivery_name: string;
     delivery_email: string;
@@ -19,12 +20,19 @@ interface OrderRow {
     order_items: { treat_id: number | null; name: string; price: number; quantity: number }[];
 }
 
-function toOrder(row: OrderRow): Order {
+// "order_items(...)" asks Supabase to nest each order's items
+// inside it (one request instead of one per order).
+export const ORDER_COLUMNS = `id, user_id, status, stock_returned, subtotal, delivery_name, delivery_email, delivery_phone,
+    delivery_address, delivery_city, delivery_zip, notes, created_at,
+    order_items (treat_id, name, price, quantity)`;
+
+export function toOrder(row: OrderRow): Order {
     return {
         id: row.id,
         userId: row.user_id,
         createdAt: row.created_at,
         status: row.status,
+        stockReturned: row.stock_returned,
         subtotal: Number(row.subtotal),
         items: row.order_items.map((item) => ({
             treatId: item.treat_id,
@@ -44,16 +52,11 @@ function toOrder(row: OrderRow): Order {
     };
 }
 
-// Newest first. "order_items(...)" asks Supabase to nest each order's items
-// inside it (one request instead of one per order).
+// One customer's orders, newest first
 export async function fetchOrders(userId: string, signal?: AbortSignal): Promise<Order[]> {
     let query = supabase
         .from("orders")
-        .select(
-            `id, user_id, status, subtotal, delivery_name, delivery_email, delivery_phone,
-            delivery_address, delivery_city, delivery_zip, notes, created_at,
-            order_items (treat_id, name, price, quantity)`
-        )
+        .select(ORDER_COLUMNS)
         .eq("user_id", userId)
         .order("created_at", { ascending: false })
         .order("id", { referencedTable: "order_items" });
