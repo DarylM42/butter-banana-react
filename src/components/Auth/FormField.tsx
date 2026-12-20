@@ -1,4 +1,4 @@
-// Reusable labeled input with an error message. Used by Sign In/Up, Checkout and Contact.
+// Reusable labeled input with an error message. Used by the app's forms.
 interface FormFieldProps {
   id: string;
   label: string;

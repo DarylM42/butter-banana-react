@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Butter & Banana: placing an order
--- Run this in the Supabase SQL Editor AFTER schema.sql.
+-- Runs in the Supabase SQL Editor, after schema.sql.
 --
 -- Customers can't insert into orders directly (no INSERT policy).
 -- They call this function instead. It runs as one transaction:
@@ -11,7 +11,7 @@ create or replace function public.place_order(items jsonb, delivery jsonb)
 returns uuid
 language plpgsql
 security definer          -- runs with the owner's rights, so it can write orders and stock
-set search_path = ''      -- security definer functions must not trust the caller's search_path
+set search_path = ''      -- safer with security definer: ignores the caller's search_path
 as $$
 declare
   buyer uuid := auth.uid();
@@ -53,7 +53,7 @@ begin
   )
   returning id into new_order_id;
 
-  -- 3. Each treat: take the stock and record the line.
+  -- 3. Each treat: the stock is taken and the line recorded.
   --    Sorted by treat id so two orders always lock rows in the same order
   --    (otherwise they could wait on each other forever: a "deadlock").
   for item in
@@ -66,7 +66,7 @@ begin
       raise exception 'Something in your cart looks wrong. Please refresh and try again.';
     end if;
 
-    -- THE RACE CONDITION FIX: check and subtract in ONE statement.
+    -- Race condition fix: the check and the subtraction are one statement.
     -- Postgres locks this row while updating it, so a second order for the
     -- same treat waits, then sees the new stock, and its WHERE no longer matches.
     update public.treats
@@ -76,7 +76,7 @@ begin
     returning name, price into bought_name, bought_price;
 
     if not found then
-      -- Find out why, so the customer gets a useful message.
+      -- Looks up why, so the customer gets a useful message.
       -- "raise" cancels the whole transaction: the order and any stock taken above are undone.
       select name, stock into bought_name, left_in_stock
         from public.treats where id = item.treat_id;

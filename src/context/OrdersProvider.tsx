@@ -49,9 +49,9 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
         // Throws a friendly message if it fails (sold out, signed out...). Nothing is saved then.
         const orderId = await placeOrderInDb(newOrder.items, newOrder.delivery);
 
-        // The order IS placed now. Fetch the list again so the new order is in it
-        // before Checkout opens its page. If only this refresh fails, don't tell the
-        // customer their order failed: load again in the background instead.
+        // The order is placed now, so the list is fetched again to include it
+        // before Checkout opens its page. If only this refresh fails, the order still
+        // went through, so the list just loads again in the background.
         try {
             setLoaded({ userId, orders: await fetchOrders(userId) });
         } catch (err) {

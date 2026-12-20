@@ -36,6 +36,8 @@ I built this App for my friend that started their own bakery business to help th
 - **The database enforces the rules.** Row Level Security lets customers see only their own orders, cart and favorites, and lets only admins change the menu. Hiding the admin pages isn't what protects them.
 - **A cancelled order can't return its stock twice.** The database checks the order's current status first, so a double click or a second admin can't repeat it.
 
+See [API.md](API.md) for every endpoint, what it receives and what it returns.
+
 ## Run it yourself
 
 You need Node.js and a free Supabase project.

@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Butter & Banana: changing an order's status
--- Run this in the Supabase SQL Editor AFTER schema.sql and place_order.sql.
+-- Runs in the Supabase SQL Editor, after schema.sql and place_order.sql.
 -- Safe to run more than once.
 -- =====================================================================
 
@@ -20,7 +20,7 @@ create or replace function public.set_order_status(
 )
 returns void
 language plpgsql
-security definer          -- runs with the owner's rights, so it must check for an admin itself
+security definer          -- runs with the owner's rights, so it checks for an admin itself
 set search_path = ''
 as $$
 declare
@@ -40,7 +40,7 @@ begin
     raise exception 'That order no longer exists.';
   end if;
 
-  -- Changed since the page loaded (a double click, or another admin)? Then stop.
+  -- Changed since the page loaded (a double click, or another admin), so it stops here.
   -- This is what keeps a second "cancel" from putting the stock back twice.
   if current_status is distinct from from_status then
     raise exception 'This order was already changed. Press Refresh to see its current status.';
@@ -51,7 +51,7 @@ begin
   end if;
 
   if to_status = 'cancelled' and return_stock then
-    -- Put the treats back. (treat_id is null if the treat was removed from the menu.)
+    -- The treats go back in stock. (treat_id is null if the treat was removed from the menu.)
     for item in
       select treat_id, quantity from public.order_items
        where order_id = target_order and treat_id is not null order by treat_id
@@ -60,7 +60,7 @@ begin
     end loop;
 
   elsif current_status = 'cancelled' and was_returned then
-    -- Reopening: take them out again, but only if they're still there
+    -- Reopening takes them out again, but only if they're still there
     for item in
       select treat_id, name, quantity from public.order_items
        where order_id = target_order and treat_id is not null order by treat_id

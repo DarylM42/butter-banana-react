@@ -1,5 +1,5 @@
-// Turn what someone typed into a number, or null if it isn't valid.
-// (Number("") is 0 and Number("5abc") is NaN, so check the text first.)
+// Turns what someone typed into a number, or null if it isn't valid.
+// (Number("") is 0 and Number("5abc") is NaN, so the text is checked first.)
 
 // "12", "12.5", "12.50", or "$12.50": more than 0, up to 9999.99
 export function parsePrice(text: string): number | null {

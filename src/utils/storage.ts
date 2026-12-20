@@ -1,5 +1,5 @@
-// Small helpers for saving JSON in localstorage.
-// With Supabase, the providers that use these will read/write the database instead.
+// Small helpers for saving JSON in localStorage.
+// Only guest carts use them; everything else is saved in the database.
 
 export function readJson<T>(key: string, fallback: T): T {
     try {

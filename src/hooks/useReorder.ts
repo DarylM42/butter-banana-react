@@ -7,7 +7,7 @@ export interface ReorderResult {
     notes: string[]; // anything we couldn't add, explained for the customer
 }
 
-// "Order again": put an old order's treats back in the cart,
+// "Order again": puts an old order's treats back in the cart,
 // checking today's menu and stock (the order only has a snapshot from back then).
 export function useReorder() {
     const { treats, isLoading, error } = useTreats();

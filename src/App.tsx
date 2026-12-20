@@ -35,7 +35,7 @@ export default function App() {
               <Router>
                 <Routes>
                   <Route element={<Layout />}>
-                    {/* PUBLIC: anyone can see these */}
+                    {/* Public pages */}
                     <Route index element={<Landing />} />
                     <Route path="menu" element={<Menu />} />
                     <Route path="about" element={<About />} />
@@ -44,14 +44,14 @@ export default function App() {
                     <Route path="signin" element={<SignIn />} />
                     <Route path="signup" element={<SignUp />} />
 
-                    {/* SIGNED-IN ONLY: order history goes here next */}
+                    {/* Signed-in customers only */}
                     <Route element={<ProtectedRoute />}>
                       <Route path="home" element={<Home />} />
                       <Route path="favorites" element={<Favorites />} />
                       <Route path="checkout" element={<Checkout />} />
                       <Route path="orders" element={<OrderHistory />} />
                       <Route path="orders/:orderId" element={<OrderDetails />} />
-                      {/* ADMIN ONLY */}
+                      {/* Admins only */}
                       <Route element={<AdminRoute />}>
                         <Route path="admin" element={<ManageMenu />} />
                         <Route path="admin/treats/new" element={<TreatForm />} />

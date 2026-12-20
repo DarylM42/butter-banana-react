@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 
-// Goes inside ProtectedRoute, so we already know someone is signed in.
+// Sits inside ProtectedRoute, so someone is already signed in here.
 // Like ProtectedRoute this is only the "door sign": the database's admin
 // policies are what really stop customers from changing anything.
 export default function AdminRoute() {

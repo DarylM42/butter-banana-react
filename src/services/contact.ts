@@ -3,7 +3,7 @@ import type { ContactMessage } from "../types";
 
 // The one place contact messages are sent from.
 // Anyone can send one, but only admins can read them (policies in schema.sql).
-// The database fils in created_at itself.
+// The database fills in created_at itself.
 export async function sendContactMessage(
     message: Omit<ContactMessage, "createdAt">,
     userId: string | null // null for guests

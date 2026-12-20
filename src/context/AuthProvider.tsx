@@ -4,22 +4,22 @@ import type { User } from "../types";
 import { supabase } from "../lib/supabase";
 import { AuthContext } from "./authContext";
 
-// Supabase's user object, the small user shape the app uses
+// Supabase's user object -> the small user shape the app uses
 function toUser(supabaseUser: SupabaseUser): User {
   const email = supabaseUser.email ?? "";
   return {
     id: supabaseUser.id,
     email,
-    // saved at sign-up (options.data.name). Fall back to the start of the email just in case.
+    // saved at sign-up (options.data.name). The start of the email is the backup.
     name: (supabaseUser.user_metadata.name as string | undefined) ?? email.split("@")[0],
   };
 }
 
-// Supabase's error codes, message a customer understands
+// Supabase's error codes -> messages a customer understands
 function friendlyMessage(error: AuthError): string {
   switch (error.code) {
     case "invalid_credentials":
-      // same message for a wrong email or a wrong password, so the form
+      // Same message for a wrong email or a wrong password, so the form
       // can't be used to find out which emails have accounts
       return "Email or password is incorrect.";
     case "user_already_exists":
@@ -32,7 +32,7 @@ function friendlyMessage(error: AuthError): string {
     case "over_email_send_rate_limit":
       return "Too many attempts. Please wait a minute and try again.";
     default:
-      console.error(error); // keep the real details for us, in the console
+      console.error(error); // the real details stay in the console
       return "Something went wrong. Please try again.";
   }
 }
@@ -56,10 +56,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(session ? toUser(session.user) : null);
       setIsLoading(false);
     });
-    return () => data.subscription.unsubscribe(); // cleanup: stop listening
+    return () => data.subscription.unsubscribe(); // stops listening
   }, []);
 
-  // The role lives in the profiles table, so look it up whenever the user changes
+  // The role lives in the profiles table, so it's looked up whenever the user changes
   useEffect(() => {
     if (!userId) return;
     const controller = new AbortController();
@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .single()
       .then(({ data, error }) => {
         if (controller.signal.aborted) return;
-        if (error) console.error(error); // can't tell? Then treat them as a customer
+        if (error) console.error(error); // unknown role = treated as a customer
         setRoleCheck({ userId, isAdmin: data?.role === "admin" });
       });
 
@@ -88,7 +88,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) throw new Error(friendlyMessage(error));
     // No session means Supabase wants the email confirmed first (currently turned off, but just in case)
     if (!data.session) throw new Error("Please check your email to confirm your account, then sign in.");
-    setUser(toUser(data.session.user)); // update now, so the next page already knows who it is
+    setUser(toUser(data.session.user)); // updated now, so the next page already knows who it is
   }
 
   async function signIn(email: string, password: string) {

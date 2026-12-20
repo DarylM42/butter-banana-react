@@ -44,7 +44,7 @@ export async function fetchTreats(signal?: AbortSignal): Promise<Treat[]> {
 
     const { data, error } = await query;
 
-    // Supabase doesn't throw when something goes wrong/ it returns an error, so we throw it
+    // Supabase doesn't throw when something goes wrong. It returns an error, so we throw it
     if (error) throw error;
     return (data as TreatRow[]).map(toTreat);
 }

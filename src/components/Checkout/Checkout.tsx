@@ -64,7 +64,7 @@ export default function Checkout() {
         setIsSubmitting(true);
         try {
             const orderId = await placeOrder({
-                // Only IDs and quantities: the database will set the prices and check stock
+                // Only IDs and quantities: the database sets the prices and checks the stock
                 items: lines.map(({ treat, quantity }) => ({ treatId: treat.id, quantity })),
                 delivery: {
                     name: fields.name.trim(),
@@ -73,18 +73,18 @@ export default function Checkout() {
                     address: fields.address.trim(),
                     city: fields.city.trim(),
                     zip: fields.zip.trim(),
-                    notes: fields.notes.trim() || undefined, // leave it out if empty
+                    notes: fields.notes.trim() || undefined, // left out if empty
                 },
             });
-            // Leave the page first, THEN empty the cart (otherwise this page
-            // would flash "your cart is empty" for a moment)
+            // Leaving before emptying the cart keeps this page from
+            // flashing "your cart is empty" for a moment
             navigate(`/orders/${orderId}`, { replace: true, state: { justPlaced: true } });
             clearCart();
             reloadTreats(); // stock just went down
         } catch (err) {
             setSubmitError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
             setIsSubmitting(false);
-            reloadTreats(); // maybe something sold out: show the latest stock
+            reloadTreats(); // something may have sold out, so get the latest stock
         }
     }
 

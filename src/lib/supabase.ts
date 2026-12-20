@@ -9,5 +9,5 @@ if (!supabaseUrl || !supabaseKey) {
     throw new Error("Missing Supabase settings: copy .env.example to env.local and fill in your project's values.");
 }
 
-// The One Supabase client the whole app shares
+// The one Supabase client the whole app shares
 export const supabase = createClient(supabaseUrl, supabaseKey);

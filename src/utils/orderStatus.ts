@@ -1,6 +1,6 @@
 import type { OrderStatus } from "../types";
 
-// Friendly wording for each status in the order they normally happen
+// Friendly wording for each status, in the order they normally happen
 export const STATUS_LABELS: Record<OrderStatus, string> = {
     placed: "Placed",
     baking: "Baking",

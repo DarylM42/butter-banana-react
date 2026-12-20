@@ -1,11 +1,11 @@
 -- =====================================================================
 -- Butter & Banana: admin page support
--- Run this in the Supabase SQL Editor AFTER schema.sql.
+-- Runs in the Supabase SQL Editor, after schema.sql.
 -- Safe to run more than once.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
--- 1. Only ONE Baker's Pick: picking a new one un-picks the old one.
+-- 1. Only one Baker's Pick: picking a new one un-picks the old one.
 --    Runs inside the same save, so there's never a moment with two.
 -- ---------------------------------------------------------------------
 create or replace function public.keep_one_featured()

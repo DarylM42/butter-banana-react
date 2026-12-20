@@ -2,7 +2,7 @@ import { supabase } from "../lib/supabase";
 
 // The one place favorites are read and saved.
 // RLS already limits every query to the signed-in user's own rows;
-// filtering by user_id as well keeps the intent clear and query faster.
+// filtering by user_id as well keeps the intent clear and the query faster.
 
 export async function fetchFavoriteIds(userId: string, signal: AbortSignal): Promise<number[]> {
     const { data, error } = await supabase

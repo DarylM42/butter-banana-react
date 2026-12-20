@@ -80,7 +80,7 @@ function Form({ about }: { about: AboutInfo }) {
             return;
         }
 
-        // Saved. Delete the old photo if it was replaced, then show the finished page.
+        // Saved, so a replaced photo is no longer needed
         if (uploadedPath && about.photoPath) void deleteTreatPhoto(about.photoPath);
         navigate("/about");
     }

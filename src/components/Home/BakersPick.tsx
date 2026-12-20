@@ -13,7 +13,7 @@ export default function BakersPick() {
   // Set in the database: is_featured is true for at most one treat
   const treat = treats.find((t) => t.isFeatured);
 
-  // No pick right now? Show nothing
+  // Nothing to show without a pick
   if (!treat) return null;
 
   return (
@@ -31,7 +31,7 @@ export default function BakersPick() {
         )}
       </div>
 
-      {/* Reuse the menu card: picture, price, stock badge, heart and cart buttons for free */}
+      {/* The menu card already has the picture, price, stock badge, heart and cart buttons */}
       <TreatCard treat={treat} />
     </section>
   );

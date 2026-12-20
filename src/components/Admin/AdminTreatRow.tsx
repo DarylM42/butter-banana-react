@@ -12,7 +12,7 @@ const INPUT_CLASS =
 export default function AdminTreatRow({ treat }: { treat: Treat }) {
     const { refresh } = useTreats();
 
-    // What's being typed. null = not being edited, so show the treat's real value.
+    // What's being typed. null = not being edited, so the real value shows.
     const [priceDraft, setPriceDraft] = useState<string | null>(null);
     const [stockDraft, setStockDraft] = useState<string | null>(null);
     const [isSaving, setIsSaving] = useState(false);
@@ -32,8 +32,8 @@ export default function AdminTreatRow({ treat }: { treat: Treat }) {
         if (!hasChanges) return; // Enter pressed without changing anything
         setError(null);
 
-        // Only send what was edited. Saving a price must not also send back an old
-        // stock number: someone may have ordered since this page loaded.
+        // Only the edited fields are sent, so saving a price can't overwrite newer stock:
+        // someone may have ordered since this page loaded.
         const changes: TreatChanges = {};
         if (priceDraft !== null) {
             const price = parsePrice(priceDraft);
@@ -49,7 +49,7 @@ export default function AdminTreatRow({ treat }: { treat: Treat }) {
         setIsSaving(true);
         try {
             await updateTreat(treat.id, changes);
-            await refresh(); // wait for the new numbers, so the old ones don't flash
+            await refresh(); // waits for the new numbers, so the old ones don't flash
             cancelEdit();
         } catch (err) {
             console.error(err);

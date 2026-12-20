@@ -10,8 +10,9 @@ import AdminOrderCard from "./AdminOrderCard";
 export default function ManageOrders() {
     const [orders, setOrders] = useState<Order[] | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const [message, setMessage] = useState<string | null>(null); // "#3F9A1C2B" is now Baking.
+    const [message, setMessage] = useState<string | null>(null); // "#3F9A1C2B is now Baking."
     const [requestId, setRequestId] = useState(0);
+    const [newestFirst, setNewestFirst] = useState(false); // false = whoever has waited longest is on top
 
     useEffect(() => {
         const controller = new AbortController();
@@ -37,7 +38,7 @@ export default function ManageOrders() {
         setRequestId((id) => id + 1);
     }
 
-    // The database saved the change, so update our copy of that order too
+    // Keeps the list on screen in step with the saved change
     function handleChanged(changed: Order, newMessage: string) {
         setOrders((list) => list && list.map((order) => (order.id === changed.id ? changed : order)));
         setMessage(newMessage);
@@ -54,8 +55,12 @@ export default function ManageOrders() {
         );
     }
 
-    const open = orders?.filter((order) => !isFinished(order.status)).reverse() ?? []; // oldest first
-    const finished = orders?.filter((order) => isFinished(order.status)) ?? []; // newest first
+    // Orders arrive newest first. Sorting a copy keeps the original state unchanged,
+    // because reverse() flips the array it's called on.
+    const sorted = [...(orders ?? [])];
+    if (!newestFirst) sorted.reverse();
+    const open = sorted.filter((order) => !isFinished(order.status));
+    const finished = sorted.filter((order) => isFinished(order.status));
 
     return (
         <div className="flex flex-col gap-space-lg">
@@ -66,13 +71,22 @@ export default function ManageOrders() {
                     </Link>
                     <h1 className="font-headline-lg text-headline-lg text-primary">Manage Orders</h1>
                 </div>
-                <button
-                    type="button"
-                    onClick={reload}
-                    className="px-6 py-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors"
-                >
-                    Refresh
-                </button>
+                <div className="flex flex-wrap gap-space-sm">
+                    <button
+                        type="button"
+                        onClick={() => setNewestFirst(!newestFirst)}
+                        className="px-6 py-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors"
+                    >
+                        Sort: {newestFirst ? "Newest first" : "Oldest first"}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={reload}
+                        className="px-6 py-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors"
+                    >
+                        Refresh
+                    </button>
+                </div>
             </header>
 
             {message && (

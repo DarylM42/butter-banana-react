@@ -1,4 +1,4 @@
-// PLACEHOLDERS: replace with the bakery's real details.
+// Placeholder details until the bakery's real ones are ready
 export const BAKERY_INFO = {
     phone: "(555) 234-8901",
     email: "hello@butterandbanana.example",

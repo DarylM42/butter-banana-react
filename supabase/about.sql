@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Butter & Banana: editable About page
--- Run this in the Supabase SQL Editor AFTER schema.sql and admin.sql.
+-- Runs in the Supabase SQL Editor, after schema.sql and admin.sql.
 -- Safe to run more than once: it never overwrites Adriana's saved text.
 -- =====================================================================
 
@@ -31,7 +31,7 @@ create policy "Admins update about" on public.about
   using ((select public.is_admin()))
   with check ((select public.is_admin()));
 
--- Start with the text that's on the site today
+-- The starting text
 insert into public.about (id, name, title, quote, story)
 values (
   1,
