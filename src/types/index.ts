@@ -60,6 +60,12 @@ export interface ContactMessage {
   createdAt: string; // ISO date string
 }
 
+// A contact message as the admin sees it
+export interface SavedMessage extends ContactMessage {
+  id: number;
+  isAnswered: boolean;
+}
+
 export interface AboutInfo {
   name: string;
   title: string;

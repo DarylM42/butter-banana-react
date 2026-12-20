@@ -17,6 +17,7 @@ import Cart from './components/Cart/Cart';
 import Contact from './components/Contact/Contact';
 import About from './components/About/About';
 import ManageOrders from './components/Admin/ManageOrders';
+import ManageMessages from './components/Admin/ManageMessages';
 import Favorites from './components/Favorites/Favorites';
 import { OrdersProvider } from './context/OrdersProvider';
 import Checkout from './components/Checkout/Checkout';
@@ -57,6 +58,7 @@ export default function App() {
                         <Route path="admin/treats/:treatId" element={<TreatForm />} />
                         <Route path="admin/about" element={<AboutForm />} />
                         <Route path="admin/orders" element={<ManageOrders />} />
+                        <Route path="admin/messages" element={<ManageMessages />} />
                       </Route>
                     </Route>
 

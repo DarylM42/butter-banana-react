@@ -32,6 +32,12 @@ export default function ManageMenu() {
                         Orders
                     </Link>
                     <Link
+                        to="/admin/messages"
+                        className="px-6 py-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors"
+                    >
+                        Messages
+                    </Link>
+                    <Link
                         to="/admin/about"
                         className="px-6 py-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors"
                     >
