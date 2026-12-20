@@ -15,7 +15,7 @@ export default function OrderDetails() {
     const { getOrder, isLoading, error } = useOrders();
     const order = orderId ? getOrder(orderId) : undefined;
 
-    // Check these first or "Order not found" would flash while the orders load
+    // These come first, so "Order not found" doesn't flash while the orders load
     if (isLoading) {
         return <p role="status" className="font-body-lg text-body-lg text-on-surface-variant">Loading your order...</p>;
     }

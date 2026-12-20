@@ -8,7 +8,7 @@ interface AdminMessageCardProps {
     onChanged: (message: SavedMessage) => void;
 }
 
-// One customer message in the admin Message page
+// One customer message on the admin Messages page
 export default function AdminMessageCard({ message, onChanged }: AdminMessageCardProps) {
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);

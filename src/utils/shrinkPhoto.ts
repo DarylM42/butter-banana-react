@@ -1,6 +1,6 @@
 const MAX_SIZE = 1200; // pixels on the longest side: plenty for the menu cards
 
-// Phone photos are often serveral MB. Redraw them smaller, as a JPEG,
+// Phone photos are often several MB. This redraws them smaller, as a JPEG,
 // so the menu loads fast. Throws if the file isn't a picture the browser can open.
 export async function shrinkPhoto(file: File): Promise<Blob> {
     const picture = await createImageBitmap(file);

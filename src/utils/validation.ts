@@ -1,9 +1,9 @@
-// Shared form checks (signup, checkout and contact next)
+// Form checks shared by sign-up, checkout and contact
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// US phone to accept any format as long as it has 10 digits
+// US phone numbers in any format, as long as there are 10 digits
 export function isValidPhone(phone: string): boolean {
-    const digits = phone.replace(/\D/g, ""); // keep only the numbers
+    const digits = phone.replace(/\D/g, ""); // only the numbers
     return digits.length === 10 || (digits.length === 11 && digits.startsWith("1"));
 }
 

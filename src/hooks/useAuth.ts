@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { AuthContext } from "../context/authContext";
 
-// Any component can call: const { user, signIn, signOut } = useAuth();
+// Gives any component the signed-in user, plus signIn and signOut
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) {

@@ -4,7 +4,7 @@ import Navbar from './Navbar';
 import CartNotice from '../Cart/CartNotice';
 import { BAKERY_INFO } from '../../data/bakery';
 
-// Layout is now a "layout route": React Router renders the current page where <Outlet /> is.
+// Shared by every page: React Router draws the current page where <Outlet /> is.
 export default function Layout() {
   const { pathname } = useLocation();
 

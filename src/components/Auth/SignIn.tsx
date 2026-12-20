@@ -25,11 +25,11 @@ export default function SignIn() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Already signed in? No need to see this page.
+  // Already signed in, so this page isn't needed
   if (user) return <Navigate to={from} replace />;
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault(); // stop the browser's full-page form submit
+    e.preventDefault(); // stops the browser's full-page form submit
     setSubmitError(null);
 
     const found = validate(email, password);
@@ -54,7 +54,7 @@ export default function SignIn() {
         Sign in to access your cart, favorites and order history.
       </p>
 
-      {/* noValidate: use our own error messages instead of the browser's pop-ups */}
+      {/* noValidate: our own error messages replace the browser's pop-ups */}
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-space-md">
         <FormField id="email" label="Email" type="email" autoComplete="email"
           value={email} onChange={setEmail} error={errors.email} />

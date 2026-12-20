@@ -8,7 +8,7 @@ export interface NewOrder {
 }
 
 export interface OrdersContextValue {
-    orders: Order[]; // the signed-in users orders, newest first ([] when signed out)
+    orders: Order[]; // the signed-in user's orders, newest first ([] when signed out)
     isLoading: boolean;
     error: string | null;
     reload: () => void;

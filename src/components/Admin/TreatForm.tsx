@@ -36,7 +36,7 @@ export default function TreatForm() {
     return <Form key={treat.id} treat={treat} />;
 }
 
-// With a treat: edit it. Without: add a new one.
+// Edits a treat when given one, otherwise adds a new one
 function Form({ treat }: { treat?: Treat }) {
     const { refresh } = useTreats();
     const navigate = useNavigate();
@@ -95,7 +95,7 @@ function Form({ treat }: { treat?: Treat }) {
                 description: description.trim() || null,
                 isFeatured,
                 featuredNote: featuredNote.trim() || null,
-                // New photo: its path. Photo removed: null. Otherwise undefined = leave it alone
+                // New photo: its path. Photo removed: null. Unchanged: undefined
                 imagePath: uploadedPath ?? (preview ? undefined : null),
             };
             if (treat) {
@@ -115,7 +115,7 @@ function Form({ treat }: { treat?: Treat }) {
             return;
         }
 
-        // 3. Saved. Delete the old photo if it was replaced or removed, then go back to the list.
+        // 3. Saved, so a replaced or removed photo is no longer needed
         if (treat?.imagePath && (uploadedPath || !preview)) void deleteTreatPhoto(treat.imagePath);
         await refresh();
         navigate("/admin", { state: { message: `${name.trim()} was saved.` } });

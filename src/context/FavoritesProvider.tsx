@@ -14,7 +14,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
 
     const [loaded, setLoaded] = useState<Loaded | null>(null);
     const [loadError, setLoadError] = useState<LoadError | null>(null);
-    const [requestId, setRequestId] = useState(0); // bump to load again
+    const [requestId, setRequestId] = useState(0); // a new number loads the list again
     const saving = useRef(new Set<number>()); // treats with a save still in progress
 
     // Derived for the current user (nothing gets stored twice)
@@ -22,7 +22,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     const error = loadError && loadError.userId === userId ? loadError.message : null;
     const isLoading = userId !== null && loaded?.userId !== userId && error === null;
 
-    // Load the list whenver the signed-in user changes (same patter as TreatsProvider)
+    // Loads the list whenever the signed-in user changes (same pattern as TreatsProvider)
     useEffect(() => {
         if (!userId) return; // signed out: favoriteIds is already []
         const controller = new AbortController();
@@ -50,7 +50,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
         return favoriteIds.includes(treatId);
     }
 
-    // Add or remove one treat for this user's list (a functional update, so quick taps
+    // Adds or removes one treat in this user's list (a functional update, so quick taps
     // on different hearts each start from the newest list, not a stale copy)
     function setOne(forUserId: string, treatId: number, shouldBeFavorite: boolean) {
         setLoaded((prev) => {
@@ -60,21 +60,21 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
         });
     }
 
-    // optimistic: change heart first, saved second, undo if saving fails
+    // Optimistic: the heart changes first, then saves, and changes back if saving fails
     async function toggleFavorite(treatId: number) {
-        if (!userId) return; // the heart button send signed-out users to sign in first
-        if (saving.current.has(treatId)) return; // ignore double-taps until this one is saved
+        if (!userId) return; // the heart button sends signed-out visitors to Sign In
+        if (saving.current.has(treatId)) return; // double-taps are ignored until this one is saved
 
         const wasFavorite = favoriteIds.includes(treatId);
         saving.current.add(treatId);
-        setOne(userId, treatId, !wasFavorite); // 1. update the screen right away
+        setOne(userId, treatId, !wasFavorite); // 1. the screen changes right away
 
         try {
             if (wasFavorite) await removeFavorite(userId, treatId); // 2. save
             else await addFavorite(userId, treatId);
         } catch (err) {
-            setOne(userId, treatId, wasFavorite); // 3. faild: put it back the way it was
-            // A friendly message for the custom; "cause" keeps the real error for debugging
+            setOne(userId, treatId, wasFavorite); // 3. failed, so back to how it was
+            // A friendly message for the customer; "cause" keeps the real error for debugging
             throw new Error("Couldn't save your favorite. Please try again.", { cause: err });
         } finally {
             saving.current.delete(treatId);

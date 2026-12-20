@@ -8,7 +8,7 @@ type Quote = {
   author: string;
 };
 
-// Plain helper: fetch one quote. No React here, so it's easy to reuse or test.
+// Fetches one quote. No React here, so it's easy to reuse or test.
 async function fetchQuote(signal: AbortSignal): Promise<Quote> {
   const response = await fetch(QUOTE_API, { signal });
   if (!response.ok) {
@@ -17,7 +17,7 @@ async function fetchQuote(signal: AbortSignal): Promise<Quote> {
   return response.json();
 }
 
-// Same logic as before, moved out of Home into its own smaller card
+// The quote of the day, with a button for another one
 export default function QuoteCard() {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [isLoading, setIsLoading] = useState(true);

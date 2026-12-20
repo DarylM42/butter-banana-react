@@ -5,7 +5,7 @@ import { loadCartWithGuestItems, removeCartItems, saveCartItems } from "../servi
 import { readJson, writeJson } from "../utils/storage";
 import { CartContext } from "./cartContext";
 
-// Guests: the cart lives in this browser (localStorage)
+// Guests: the cart lives in this browser (localStorage).
 // Signed in: the cart lives in the database, so it follows them to any device.
 // Signing in combines the guest cart into the saved one.
 const CART_KEY = "bb-cart";
@@ -62,7 +62,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
                 if (controller.signal.aborted) return;
                 saved.current = { userId, items: loaded };
                 setAccount({ userId, items: loaded });
-                // Safely in the account now, so empty the browser copy
+                // Safely in the account now, so the browser copy can go
                 setGuestItems([]);
                 writeJson(CART_KEY, []);
             })
@@ -93,9 +93,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
         if (!accountItems) return; // not loaded: changing it now could overwrite the saved cart
         setFailedSave(null);
-        setAccount({ userId, items: applyChange(accountItems, change) }); // 1. update the screen right away
+        setAccount({ userId, items: applyChange(accountItems, change) }); // 1. the screen changes right away
         pending.current += 1;
-        queue.current = queue.current.then(() => saveChange(userId, change)); // 2. save, in order
+        queue.current = queue.current.then(() => saveChange(userId, change)); // 2. saves run in order
     }
 
     async function saveChange(forUserId: string, change: CartChange) {
@@ -111,7 +111,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             hasFailed.current = true;
         }
 
-        // 3. Wait for the last save. If any failed, show what's really in the database.
+        // 3. After the last save, a failure brings back what's really in the database.
         pending.current -= 1;
         if (pending.current > 0 || !hasFailed.current) return;
         hasFailed.current = false;
@@ -126,7 +126,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
 
     function updateQuantity(treat: Treat, quantity: number) {
-        const safeQuantity = Math.min(Math.max(quantity, 0), treat.stock); // keep between 0 and stock
+        const safeQuantity = Math.min(Math.max(quantity, 0), treat.stock); // between 0 and stock
         if (safeQuantity === 0) removeFromCart(treat.id);
         else changeCart({ set: [{ treatId: treat.id, quantity: safeQuantity }] });
     }

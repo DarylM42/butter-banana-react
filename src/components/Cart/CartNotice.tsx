@@ -1,7 +1,7 @@
 import { useCart } from "../../hooks/useCart";
 
 // A small message at the bottom of every page when the cart couldn't load or save.
-// It lives in layout because the cart can be changed from several pages.
+// It lives in Layout because the cart can be changed from several pages.
 export default function CartNotice() {
     const { error, reload, saveError, dismissSaveError } = useCart();
     const message = error ?? saveError;

@@ -11,7 +11,7 @@ export function TreatsProvider({ children }: { children: ReactNode }) {
     const [error, setError] = useState<string | null>(null);
     const [requestId, setRequestId] = useState(0);
 
-    // Same pattern as QuoteCard: fetch, and cancel on cleanup
+    // Same pattern as QuoteCard: fetches, and cancels on cleanup
     useEffect(() => {
         const controller = new AbortController();
 
@@ -34,8 +34,8 @@ export function TreatsProvider({ children }: { children: ReactNode }) {
         return () => controller.abort();
     }, [requestId]);    
 
-    // First load or after an error: show "Loading...". If a menu is already on screen
-    // (refreshing stock after an order), keep showing it until the new one arrives.
+    // "Loading..." shows on the first load or after an error. A menu that's already on screen
+    // (refreshing stock after an order) stays until the new one arrives.
     function reload() {
         if (treats.length === 0) setIsLoading(true);
         setError(null);
@@ -48,7 +48,7 @@ export function TreatsProvider({ children }: { children: ReactNode }) {
             setTreats(await fetchTreats());
         } catch (err) {
             console.error(err);
-            reload(); // try once more; this one shows the error if it fails too
+            reload(); // one more try; this one shows the error if it fails too
         }
     }
 

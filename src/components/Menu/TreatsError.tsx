@@ -1,6 +1,6 @@
 import { useTreats } from "../../hooks/useTreats";
 
-// Shown when the menu couldn't be loaded. used by every page that needs treats.
+// Shown when the menu couldn't be loaded. Used by every page that needs treats.
 export default function TreatsError() {
     const { error, reload } = useTreats();
 

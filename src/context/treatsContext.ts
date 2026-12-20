@@ -2,11 +2,11 @@ import { createContext } from "react";
 import type { Treat } from "../types";
 
 export interface TreatsContextValue {
-    treats: Treat[]; // [] while loading or after an error, so check those first
+    treats: Treat[]; // also [] while loading or after an error
     isLoading: boolean;
     error: string | null;
-    refresh: () => Promise<void>; // same as reload, but you can wait for it (admin page, after saving)
-    reload: () => void; // fetch again ("Try again" button)
+    refresh: () => Promise<void>; // like reload, but can be awaited (admin page, after saving)
+    reload: () => void; // fetches again ("Try again" button)
 }
 
 export const TreatsContext = createContext<TreatsContextValue | undefined>(undefined);

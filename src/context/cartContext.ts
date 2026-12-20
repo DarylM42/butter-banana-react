@@ -2,7 +2,7 @@ import { createContext } from "react";
 import type { CartItem, Treat } from "../types";
 
 export interface CartContextValue {
-    items: CartItem[]; // [] while loading or after a load error, so check those first
+    items: CartItem[]; // also [] while loading or after a load error
     itemCount: number; // total number of treats
     isLoading: boolean;
     error: string | null; // the saved cart couldn't be loaded

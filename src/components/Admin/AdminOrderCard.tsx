@@ -117,7 +117,7 @@ export default function AdminOrderCard({ order, onChanged }: AdminOrderCardProps
                             </button>
                         )}
                         <button type="button" onClick={() => pick(order.status)} disabled={isSaving} className={NO_CLASS}>
-                            Nevermind
+                            Never mind
                         </button>
                     </div>
                 </div>

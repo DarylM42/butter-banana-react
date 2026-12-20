@@ -34,7 +34,7 @@ export default function TreatCard({ treat }: { treat: Treat }) {
 
     async function handleFavoriteClick() {
         if (!user) {
-            // Send them to sign-in, then back to this page afterwards
+            // Signed-out visitors go to Sign In, then come back to this page
             navigate("/signin", { state: { from: location.pathname } });
             return;
         }
@@ -65,7 +65,7 @@ export default function TreatCard({ treat }: { treat: Treat }) {
                 <button
                     type="button"
                     onClick={handleFavoriteClick}
-                    disabled={favoritesLoading} // wait until we know which treats are already hearted
+                    disabled={favoritesLoading} // off until we know which treats are already hearted
                     aria-pressed={isFav}
                     aria-label={isFav ? `Remove ${treat.name} from favorites` : `Add ${treat.name} to favorites`}
                     className="absolute top-2 right-2 w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-secondary hover:bg-surface shadow-sm transition-colors disabled:opacity-50"
@@ -128,7 +128,7 @@ export default function TreatCard({ treat }: { treat: Treat }) {
                     <button
                         type="button"
                         onClick={() => addToCart(treat)}
-                        disabled={isSoldOut || cartLoading || cartError !== null} // wait until we know what's already in the cart
+                        disabled={isSoldOut || cartLoading || cartError !== null} // off until we know what's already in the cart
                         className="w-full px-4 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors disabled:bg-surface-variant disabled:text-on-surface-variant disabled:cursor-not-allowed"
                     >
                         {isSoldOut ? "Sold out" : "Add to cart"}

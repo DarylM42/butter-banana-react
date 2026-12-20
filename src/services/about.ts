@@ -2,7 +2,7 @@ import { supabase } from "../lib/supabase";
 import type { AboutInfo } from "../types";
 import { IMAGE_BUCKET } from "./treats";
 
-const ORIGINAL_PHOTO = "/images/owner-pic.jpg"; // in public images, used until a new one is uploaded
+const ORIGINAL_PHOTO = "/images/owner-pic.jpg"; // in public/images, used until a new one is uploaded
 
 export async function fetchAbout(signal: AbortSignal): Promise<AboutInfo> {
     const { data, error } = await supabase

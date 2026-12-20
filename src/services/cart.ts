@@ -16,7 +16,7 @@ export async function fetchCart(userId: string, signal?: AbortSignal): Promise<C
     }));
 }
 
-// "upsert" = update the row if it exists, insert it if it doesn't
+// "upsert" updates the row if it exists and inserts it if it doesn't
 export async function saveCartItems(userId: string, items: CartItem[]): Promise<void> {
     const rows = items.map((item) => ({ user_id: userId, treat_id: item.treatId, quantity: item.quantity }));
     const { error } = await supabase.from("cart_items").upsert(rows, { onConflict: "user_id,treat_id" });
@@ -49,7 +49,7 @@ export async function loadCartWithGuestItems(
             try {
                 await saveCartItems(userId, [item]);
             } catch (err) {
-                // 23503 = "that treat doesn't exist anymore": skip it
+                // 23503 = that treat no longer exists, so it's skipped
                 if ((err as { code?: string }).code !== "23503") throw err;
             }
         })

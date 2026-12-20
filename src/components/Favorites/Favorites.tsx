@@ -10,7 +10,7 @@ export default function Favorites() {
     const { treats, isLoading, error } = useTreats();
     const { favoriteIds, isLoading: favoritesLoading, error: favoritesError, reload } = useFavorites();
 
-    // only store IDs, so look up the full treats here
+    // Favorites only store IDs, so the full treats are looked up here
     const favoriteTreats = treats.filter((treat) => favoriteIds.includes(treat.id));
 
     return (

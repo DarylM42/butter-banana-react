@@ -15,7 +15,7 @@
   are the same as Tailwind v4's defaults.
 */
 @theme {
-  /* Colours (bg-*, text-*, border-*, etc.) */
+  /* Colors (bg-*, text-*, border-*, etc.) */
   --color-background: #fdf9f3;
   --color-error: #ba1a1a;
   --color-error-container: #ffdad6;

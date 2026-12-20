@@ -1,6 +1,6 @@
 import { Component, type ReactNode } from "react";
 
-// If anything inside crashes while drawing, show this instead of a blank white page.
+// Shown instead of a blank white page when something inside crashes while drawing.
 // React only supports this in a class component; there's no hook for it.
 export default class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
     state = { hasError: false };

@@ -8,14 +8,14 @@ const MAX_SHOWN = 3; // one row on desktop
 export default function GoingFast() {
   const { treats } = useTreats();
 
-  // Derived: in stock but low, fewest left first. Skip the Baker's Pick (it's already shown above).
+  // Derived: in stock but low, fewest left first, without the Baker's Pick (already shown above).
   // .filter() makes a new array, so .sort() won't reorder the original treats list.
   const goingFast = treats
     .filter((t) => t.stock > 0 && t.stock <= LOW_STOCK_LIMIT && !t.isFeatured)
     .sort((a, b) => a.stock - b.stock)
     .slice(0, MAX_SHOWN);
 
-  // Still loading, or nothing running low? Hide the whole section
+  // Hidden while loading or when nothing is running low
   if (goingFast.length === 0) return null;
 
   return (

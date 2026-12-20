@@ -8,11 +8,11 @@ export interface Treat {
   name: string;
   category: TreatCategory;
   price: number;
-  stock: number; // available = stock > 0 (calculated, never store it seperately)
+  stock: number; // available = stock > 0, so it isn't stored separately
   image?: string; // full link, for showing the picture
   imagePath?: string; // file name in Supabase Storage, for the admin page
   description?: string;
-  isFeatured: boolean; // the Baker's pick
+  isFeatured: boolean; // the Baker's Pick
   featuredNote?: string;
 }
 
@@ -38,7 +38,7 @@ export interface DeliveryDetails {
   notes?: string;
 }
 
-// Must match the check on orders.status in supabase/schema.sql
+// Matches the check on orders.status in supabase/schema.sql
 export type OrderStatus = "placed" | "baking" | "out_for_delivery" | "delivered" | "cancelled";
 
 export interface Order {
@@ -49,7 +49,7 @@ export interface Order {
   subtotal: number;
   delivery: DeliveryDetails;
   status: OrderStatus;
-  stockReturned: boolean; // cancelled and its treats went back in stock 
+  stockReturned: boolean; // cancelled, and its treats went back in stock
 }
 
 export interface ContactMessage {

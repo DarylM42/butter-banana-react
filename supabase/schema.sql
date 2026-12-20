@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Butter & Banana: database setup
--- Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run
+-- Runs once, in the Supabase SQL Editor
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
@@ -28,7 +28,7 @@ as $$
   );
 $$;
 
--- When someone signs up, create their profile automatically.
+-- Creates a profile automatically when someone signs up.
 -- The name comes from signUp({ options: { data: { name } } }) in the app.
 create function public.handle_new_user()
 returns trigger
@@ -57,14 +57,14 @@ create table public.treats (
     check (category in ('Breads', 'Signature Cookies', 'Sandwich Cookies', 'Bars & Squares')),
   price numeric(10, 2) not null check (price >= 0),
   stock integer not null default 0 check (stock >= 0),
-  image_path text,            -- file path inside the Storage bucket (set up Friday)
+  image_path text,            -- file path inside the Storage bucket
   description text,
   is_featured boolean not null default false,   -- Baker's Pick
   featured_note text,
   created_at timestamptz not null default now()
 );
 
--- Only ONE treat can be the Baker's Pick at a time
+-- Only one treat can be the Baker's Pick at a time
 create unique index treats_one_featured on public.treats (is_featured) where is_featured;
 
 -- ---------------------------------------------------------------------
@@ -135,7 +135,7 @@ create table public.contact_messages (
 
 -- =====================================================================
 -- ROW LEVEL SECURITY: who can see and change which rows
--- With RLS on, a table allows NOTHING until a policy says otherwise.
+-- With RLS on, a table allows nothing until a policy says otherwise.
 -- =====================================================================
 alter table public.profiles         enable row level security;
 alter table public.treats           enable row level security;
@@ -146,14 +146,14 @@ alter table public.order_items      enable row level security;
 alter table public.contact_messages enable row level security;
 
 -- Table access for the two app roles: anon (signed out) and authenticated (signed in).
--- RLS policies below then decide WHICH rows.
+-- RLS policies below then decide which rows.
 grant select on public.treats to anon, authenticated;
 grant insert, update, delete on public.treats to authenticated;            -- admins only (policy)
 grant select on public.profiles to authenticated;
-grant update (name) on public.profiles to authenticated;                    -- name ONLY, never role
+grant update (name) on public.profiles to authenticated;                    -- only the name, never the role
 grant select, insert, delete on public.favorites to authenticated;
 grant select, insert, update, delete on public.cart_items to authenticated;
-grant select, update on public.orders to authenticated;                     -- placing orders: Dec 15
+grant select, update on public.orders to authenticated;                     -- orders are placed by place_order.sql
 grant select on public.order_items to authenticated;
 grant insert on public.contact_messages to anon, authenticated;
 grant select on public.contact_messages to authenticated;                   -- admins only (policy)
@@ -206,8 +206,8 @@ create policy "Manage own cart" on public.cart_items
   with check (user_id = (select auth.uid()));
 
 -- ORDERS: read your own (admins read all and can change the status).
--- No INSERT policy on purpose: orders will be placed by a database function
--- (Dec 15) that checks prices and stock itself, so nobody can fake a $0 order.
+-- No INSERT policy on purpose: orders are placed by a database function
+-- (place_order.sql) that checks prices and stock itself, so nobody can fake a $0 order.
 create policy "Read own orders (admins read all)" on public.orders
   for select to authenticated
   using (user_id = (select auth.uid()) or (select public.is_admin()));

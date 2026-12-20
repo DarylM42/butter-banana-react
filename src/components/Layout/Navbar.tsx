@@ -26,8 +26,8 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   async function handleSignOut() {
-    // Leave first: if we're on a signed-in-only page, signing out while still on it
-    // would make ProtectedRoute send us to sign in instead
+    // Leaves the page before signing out. Otherwise, on a signed-in-only page,
+    // ProtectedRoute would send them to Sign In instead
     navigate('/');
     await signOut();
   }
@@ -56,7 +56,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* DESKTOP (xl and up): links + account buttons in one row */}
+        {/* Desktop (xl and up): links + account buttons in one row */}
         <nav className="hidden xl:flex items-center gap-space-xs p-1 rounded-full bg-surface-container-low/60">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} className={navClass}>
@@ -85,7 +85,7 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* MOBILE / TABLET: cart shortcut + menu button */}
+        {/* Mobile and tablet: cart shortcut + menu button */}
         <div className="flex xl:hidden items-center gap-space-xs">
           <Link to="/cart" onClick={() => setIsMenuOpen(false)}
             aria-label={itemCount > 0 ? `Cart, ${itemCount} items` : 'Cart'}
@@ -110,7 +110,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* MOBILE PANEL. Any click inside (a link or Sign Out) bubbles up to this div and closes the menu. */}
+      {/* Mobile panel. Any click inside (a link or Sign Out) bubbles up to this div and closes the menu. */}
       {isMenuOpen && (
         <div id="mobile-menu" onClick={() => setIsMenuOpen(false)}
           className="xl:hidden border-t border-outline-variant bg-surface px-6 py-space-md flex flex-col gap-space-xs">

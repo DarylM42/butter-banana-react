@@ -1,13 +1,13 @@
 -- =====================================================================
 -- Butter & Banana: marking contact messages as answered
--- Run this in the Supabase SQL Editor AFTER schema.sql.
+-- Runs in the Supabase SQL Editor, after schema.sql.
 -- Safe to run more than once.
 -- =====================================================================
 
 alter table public.contact_messages
   add column if not exists is_answered boolean not null default false;
 
--- Admins may change ONLY this column, so nobody can rewrite what a customer said.
+-- Admins can only change this column, so nobody can rewrite what a customer said.
 -- Nobody can delete from the app.
 grant update (is_answered) on public.contact_messages to authenticated;
 
