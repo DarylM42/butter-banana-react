@@ -25,7 +25,7 @@ login token, which the database uses to decide what that person may see or chang
 | `POST /auth/v1/logout` | Login token | Nothing |
 | `GET /rest/v1/profiles` | User ID | The user's role (customer or admin) |
 
-## Menu, About page and photos
+## Menu, About page, contact info and photos
 
 | Endpoint | Who | Receives | Returns |
 |---|---|---|---|
@@ -35,6 +35,8 @@ login token, which the database uses to decide what that person may see or chang
 | `DELETE /rest/v1/treats` | Admin | Treat ID | ID of the removed treat |
 | `GET /rest/v1/about` | Everyone | – | name, title, quote, story, photo |
 | `PATCH /rest/v1/about` | Admin | name, title, quote, story, photo | ID of the changed row |
+| `GET /rest/v1/contact_info` | Everyone | – | phone, email, reply time, delivery area, hours, social links |
+| `PATCH /rest/v1/contact_info` | Admin | phone, email, reply time, delivery area, hours, social links | ID of the changed row |
 | `GET /storage/v1/object/public/treat-images/...` | Everyone | File name | The photo |
 | `POST /storage/v1/object/treat-images/...` | Admin | A JPEG, 5 MB at most | The file's path |
 | `DELETE /storage/v1/object/treat-images` | Admin | File names | The removed files |

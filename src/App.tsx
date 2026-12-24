@@ -24,6 +24,8 @@ import Checkout from './components/Checkout/Checkout';
 import OrderHistory from './components/Orders/OrderHistory';
 import OrderDetails from './components/Orders/OrderDetails';
 import { TreatsProvider } from './context/TreatsProvider';
+import { ContactInfoProvider } from './context/ContactInfoProvider';
+import ContactInfoForm from './components/Admin/ContactInfoForm';
 
 export default function App() {
   return (
@@ -32,41 +34,44 @@ export default function App() {
         <FavoritesProvider>
           <CartProvider>
             <OrdersProvider>
-              <Router>
-                <Routes>
-                  <Route element={<Layout />}>
-                    {/* Public pages */}
-                    <Route index element={<Landing />} />
-                    <Route path="menu" element={<Menu />} />
-                    <Route path="about" element={<About />} />
-                    <Route path="cart" element={<Cart />} />
-                    <Route path="contact" element={<Contact />} />
-                    <Route path="signin" element={<SignIn />} />
-                    <Route path="signup" element={<SignUp />} />
+              <ContactInfoProvider>
+                <Router>
+                  <Routes>
+                    <Route element={<Layout />}>
+                      {/* Public pages */}
+                      <Route index element={<Landing />} />
+                      <Route path="menu" element={<Menu />} />
+                      <Route path="about" element={<About />} />
+                      <Route path="cart" element={<Cart />} />
+                      <Route path="contact" element={<Contact />} />
+                      <Route path="signin" element={<SignIn />} />
+                      <Route path="signup" element={<SignUp />} />
 
-                    {/* Signed-in customers only */}
-                    <Route element={<ProtectedRoute />}>
-                      <Route path="home" element={<Home />} />
-                      <Route path="favorites" element={<Favorites />} />
-                      <Route path="checkout" element={<Checkout />} />
-                      <Route path="orders" element={<OrderHistory />} />
-                      <Route path="orders/:orderId" element={<OrderDetails />} />
-                      {/* Admins only */}
-                      <Route element={<AdminRoute />}>
-                        <Route path="admin" element={<ManageMenu />} />
-                        <Route path="admin/treats/new" element={<TreatForm />} />
-                        <Route path="admin/treats/:treatId" element={<TreatForm />} />
-                        <Route path="admin/about" element={<AboutForm />} />
-                        <Route path="admin/orders" element={<ManageOrders />} />
-                        <Route path="admin/messages" element={<ManageMessages />} />
+                      {/* Signed-in customers only */}
+                      <Route element={<ProtectedRoute />}>
+                        <Route path="home" element={<Home />} />
+                        <Route path="favorites" element={<Favorites />} />
+                        <Route path="checkout" element={<Checkout />} />
+                        <Route path="orders" element={<OrderHistory />} />
+                        <Route path="orders/:orderId" element={<OrderDetails />} />
+                        {/* Admins only */}
+                        <Route element={<AdminRoute />}>
+                          <Route path="admin" element={<ManageMenu />} />
+                          <Route path="admin/treats/new" element={<TreatForm />} />
+                          <Route path="admin/treats/:treatId" element={<TreatForm />} />
+                          <Route path="admin/about" element={<AboutForm />} />
+                          <Route path="admin/contact" element={<ContactInfoForm />} />
+                          <Route path="admin/orders" element={<ManageOrders />} />
+                          <Route path="admin/messages" element={<ManageMessages />} />
+                        </Route>
                       </Route>
-                    </Route>
 
-                    {/* Unknown URL → back to the landing page */}
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                  </Route>
-                </Routes>
-              </Router>
+                      {/* Unknown URL → back to the landing page */}
+                      <Route path="*" element={<Navigate to="/" replace />} />
+                    </Route>
+                  </Routes>
+                </Router>
+              </ContactInfoProvider>
             </OrdersProvider>
           </CartProvider>
         </FavoritesProvider>

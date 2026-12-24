@@ -75,6 +75,25 @@ export interface AboutInfo {
   photoPath?: string; // file name in Supabase Storage, for the edit form
 }
 
+export interface HoursRow {
+  days: string; // "Tuesday - Friday"
+  time: string; // "8:00 AM - 6:00 PM" or "Closed"
+}
+
+export interface SocialLink {
+  name: string; // "Instagram"
+  url: string;
+}
+
+export interface ContactInfo {
+  phone: string;
+  email: string;
+  replyTime: string; // "1-2 business days"
+  deliveryArea: string; // "" - not shown
+  hours: HoursRow[];
+  socials: SocialLink[];
+}
+
 export interface User {
   id: string;
   name: string;

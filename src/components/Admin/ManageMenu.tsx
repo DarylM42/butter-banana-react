@@ -44,6 +44,12 @@ export default function ManageMenu() {
                         Edit About page
                     </Link>
                     <Link
+                        to="/admin/contact"
+                        className="px-6 py-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors"
+                    >
+                        Edit contact info
+                    </Link>
+                    <Link
                         to="/admin/treats/new"
                         className="px-6 py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors"
                     >
