@@ -48,7 +48,7 @@ You need Node.js and a free Supabase project.
    ```
 2. In Supabase, create a **public** Storage bucket named `treat-images`.
 3. In the Supabase SQL Editor, run the files in the `supabase` folder in this order:
-   `schema.sql`, `seed.sql`, `place_order.sql`, `admin.sql`, `about.sql`, `order_status.sql`, `messages.sql`
+   `schema.sql`, `seed.sql`, `place_order.sql`, `admin.sql`, `about.sql`, `contact_info.sql`, `order_status.sql`, `messages.sql`
 4. Copy `.env.example` to `.env.local` and fill in your project's URL and publishable key. Never use the secret key here.
 5. Start the app:
    ```bash

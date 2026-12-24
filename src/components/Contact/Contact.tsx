@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { useAuth } from "../../hooks/useAuth";
-import { BAKERY_INFO } from "../../data/bakery";
+import { useContactInfo } from "../../hooks/useContactInfo";
+import type { ContactInfo } from "../../types";
 import { sendContactMessage } from "../../services/contact";
 import { EMAIL_PATTERN, isValidPhone } from "../../utils/validation";
 import FormField from "../Auth/FormField";
+import LoadError from "../Layout/LoadError";
 
 type Fields = { name: string; email: string; phone: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -35,6 +37,7 @@ export default function Contact() {
 // Signed-in customers get their name and email filled in.
 function ContactPage() {
     const { user } = useAuth();
+    const { info, error: infoError, reload } = useContactInfo();
 
     function emptyForm(): Fields {
         return { name: user?.name ?? "", email: user?.email ?? "", phone: "", message: "" };
@@ -102,7 +105,7 @@ function ContactPage() {
                             </span>
                             <h2 className="font-headline-md text-headline-md text-primary">Thanks, {sentTo}!</h2>
                             <p className="font-body-lg text-body-lg text-on-surface-variant">
-                                Your message is on its way. We'll get back to you within {BAKERY_INFO.replyTime}.
+                                Your message is on its way. We'll get back to you {info ? `within ${info.replyTime}` : "soon"}.
                             </p>
                             <button
                                 type="button"
@@ -147,42 +150,62 @@ function ContactPage() {
 
                 {/* Bakery details */}
                 <aside className="lg:col-span-5 bg-surface-container-low rounded-2xl p-space-lg flex flex-col gap-space-lg">
-                    <section className="flex flex-col gap-space-sm">
-                        <h2 className="font-label-md text-label-md text-secondary uppercase">Reach us directly</h2>
-                        <a href={`tel:${BAKERY_INFO.phone.replace(/\D/g, "")}`}
-                            className="flex items-center gap-space-sm font-body-md text-body-md text-on-surface hover:text-primary">
-                            <span className="material-symbols-outlined text-secondary" aria-hidden="true">call</span>
-                            {BAKERY_INFO.phone}
-                        </a>
-                        <a href={`mailto:${BAKERY_INFO.email}`}
-                            className="flex items-center gap-space-sm font-body-md text-body-md text-on-surface hover:text-primary break-all">
-                            <span className="material-symbols-outlined text-secondary" aria-hidden="true">mail</span>
-                            {BAKERY_INFO.email}
-                        </a>
-                        <p className="flex items-center gap-space-sm font-body-md text-body-md text-on-surface">
-                            <span className="material-symbols-outlined text-secondary" aria-hidden="true">photo_camera</span>
-                            {BAKERY_INFO.instagram}
-                        </p>
-                    </section>
-
-                    <section className="flex flex-col gap-space-sm">
-                        <h2 className="font-label-md text-label-md text-secondary uppercase">Delivery hours</h2>
-                        <dl className="flex flex-col gap-space-xs">
-                            {BAKERY_INFO.hours.map((row) => (
-                                <div key={row.days} className="flex justify-between gap-space-sm font-body-md text-body-md">
-                                    <dt className="text-on-surface-variant">{row.days}</dt>
-                                    <dd className="text-on-surface">{row.time}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                    </section>
-
-                    <section className="flex gap-space-sm items-start">
-                        <span className="material-symbols-outlined text-secondary" aria-hidden="true">local_shipping</span>
-                        <p className="font-body-md text-body-md text-on-surface-variant">{BAKERY_INFO.deliveryArea}</p>
-                    </section>
+                    {infoError ? (
+                        <LoadError message={infoError} onRetry={reload} />
+                    ) : !info ? (
+                        <p role="status" className="font-body-md text-body-md text-on-surface-variant">Loading...</p>
+                    ) : (
+                        <BakeryDetails info={info} />
+                    )}
                 </aside>
             </div>
         </div>
+    );
+}
+
+function BakeryDetails({ info }: { info: ContactInfo }) {
+    return (
+        <>
+            <section className="flex flex-col gap-space-sm">
+                <h2 className="font-label-md text-label-md text-secondary uppercase">Reach us directly</h2>
+                <a href={`tel:${info.phone.replace(/\D/g, "")}`}
+                    className="flex items-center gap-space-sm font-body-md text-body-md text-on-surface hover:text-primary">
+                    <span className="material-symbols-outlined text-secondary" aria-hidden="true">call</span>
+                    {info.phone}
+                </a>
+                <a href={`mailto:${info.email}`}
+                    className="flex items-center gap-space-sm font-body-md text-body-md text-on-surface hover:text-primary break-all">
+                    <span className="material-symbols-outlined text-secondary" aria-hidden="true">mail</span>
+                    {info.email}
+                </a>
+                {info.socials.map((social, index) => (
+                    <a key={index} href={social.url} target="_blank" rel="noopener noreferrer"
+                        className="flex items-center gap-space-sm font-body-md text-body-md text-on-surface hover:text-primary">
+                        <span className="material-symbols-outlined text-secondary" aria-hidden="true">link</span>
+                        {social.name}
+                    </a>
+                ))}
+            </section>
+
+            <section className="flex flex-col gap-space-sm">
+                <h2 className="font-label-md text-label-md text-secondary uppercase">Delivery hours</h2>
+                <dl className="flex flex-col gap-space-xs">
+                    {info.hours.map((row, index) => (
+                        <div key={index} className="flex justify-between gap-space-sm font-body-md text-body-md">
+                            <dt className="text-on-surface-variant">{row.days}</dt>
+                            <dd className="text-on-surface">{row.time}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+
+            {/* Optional, so it only shows once Adriana has filled it in */}
+            {info.deliveryArea && (
+                <section className="flex gap-space-sm items-start">
+                    <span className="material-symbols-outlined text-secondary" aria-hidden="true">local_shipping</span>
+                    <p className="font-body-md text-body-md text-on-surface-variant">{info.deliveryArea}</p>
+                </section>
+            )}
+        </>
     );
 }
